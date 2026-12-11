@@ -1,0 +1,20 @@
+{
+  "name": "مصاريفي — إدارة المصاريف والتوفير",
+  "short_name": "مصاريفي",
+  "description": "سجّل مصاريفك، شوف فلوسك بتروح فين، ووفّر أكتر. شغال أوفلاين بالكامل.",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
+  "orientation": "portrait-primary",
+  "background_color": "#eef2f6",
+  "theme_color": "#0d9488",
+  "categories": ["finance", "productivity"],
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512-maskable.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

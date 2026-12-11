@@ -1,0 +1,1555 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0d9488">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="مصاريفي">
+<meta name="application-name" content="مصاريفي">
+<title>مصاريفي — إدارة المصاريف والتوفير</title>
+<style>
+:root{
+  --bg:#eef2f6; --card:#ffffff; --ink:#0f1f2b; --muted:#64748b; --line:#e3e9ef;
+  --accent:#0d9488; --accent-dark:#0f766e; --accent-soft:#d7f2ee;
+  --warn:#d97706; --warn-soft:#fef3c7; --bad:#e11d48; --bad-soft:#ffe4e9;
+  --good:#15803d; --good-soft:#dcfce7;
+  --radius:18px; --shadow:0 1px 2px rgba(15,31,43,.06), 0 8px 24px -12px rgba(15,31,43,.18);
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  background:var(--bg); color:var(--ink); font-size:15px; line-height:1.55;
+  font-family:"Segoe UI","Noto Naskh Arabic",system-ui,-apple-system,"Tahoma",Arial,sans-serif;
+  -webkit-text-size-adjust:100%; -webkit-font-smoothing:antialiased;
+}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none}
+h1,h2,h3,h4{margin:0;font-weight:700;line-height:1.3}
+p{margin:0}
+.wrap{max-width:960px;margin:0 auto;padding:14px 14px 90px}
+/* ---------- header ---------- */
+.top{display:flex;align-items:center;gap:10px;justify-content:space-between;padding:6px 2px 12px}
+.brand{display:flex;align-items:center;gap:10px;min-width:0}
+.logo{width:42px;height:42px;border-radius:13px;background:linear-gradient(145deg,#0d9488,#0f766e);
+  display:grid;place-items:center;font-size:21px;box-shadow:0 6px 16px -8px #0d9488;flex:0 0 auto}
+.brand h1{font-size:18px;letter-spacing:-.2px}
+.brand .sub{font-size:11.5px;color:var(--muted);margin-top:-1px}
+.head-actions{display:flex;gap:6px;flex:0 0 auto}
+.icon-btn{width:38px;height:38px;border-radius:12px;background:var(--card);border:1px solid var(--line);
+  display:grid;place-items:center;font-size:16px;box-shadow:var(--shadow);transition:.15s}
+.icon-btn:hover{background:#f8fafc;border-color:#cbd5e1}
+.icon-btn.small{width:34px;height:34px;font-size:12px;font-weight:700;letter-spacing:.3px}
+/* ---------- month bar ---------- */
+.monthbar{display:flex;align-items:center;justify-content:center;gap:8px;margin:2px 0 12px}
+.monthbar .mname{font-weight:700;font-size:15px;min-width:130px;text-align:center}
+.mbtn{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:5px 11px;
+  font-size:12.5px;font-weight:600;color:var(--muted);box-shadow:var(--shadow)}
+.mbtn:hover{color:var(--accent-dark);border-color:var(--accent)}
+.mbtn:disabled{opacity:.35;cursor:default}
+/* ---------- tabs ---------- */
+.tabs{display:flex;gap:6px;background:#e3e9ef;padding:5px;border-radius:14px;margin-bottom:14px;overflow-x:auto;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex:1 0 auto;padding:8px 12px;border-radius:10px;font-size:13px;font-weight:600;color:#475569;
+  white-space:nowrap;transition:.15s;text-align:center}
+.tab.on{background:var(--card);color:var(--accent-dark);box-shadow:0 1px 3px rgba(15,31,43,.12)}
+/* ---------- cards ---------- */
+.card{background:var(--card);border-radius:var(--radius);padding:16px;box-shadow:var(--shadow);margin-bottom:12px;border:1px solid rgba(226,232,240,.9)}
+.card.tight{padding:13px}
+.card-h{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px}
+.card-h h3{font-size:14.5px}
+.card-h .hint{font-size:11.5px;color:var(--muted);font-weight:500}
+/* ---------- hero ---------- */
+.hero{background:linear-gradient(160deg,#0f766e,#0d9488 55%,#14b8a6);color:#fff;border-radius:22px;padding:18px;
+  box-shadow:0 16px 34px -20px #0d9488;margin-bottom:12px;position:relative;overflow:hidden}
+.hero:after{content:"";position:absolute;inset:auto -40px -70px auto;width:190px;height:190px;border-radius:50%;
+  background:rgba(255,255,255,.09)}
+.hero .lbl{font-size:12px;opacity:.9;font-weight:600}
+.hero .big{font-size:32px;font-weight:800;letter-spacing:-.6px;margin:2px 0 10px;display:flex;align-items:baseline;gap:6px}
+.hero .big span{font-size:14px;font-weight:600;opacity:.9}
+.hero .row{display:flex;gap:8px;flex-wrap:wrap;position:relative;z-index:1}
+.chip{background:rgba(255,255,255,.17);border-radius:11px;padding:7px 11px;font-size:12px;font-weight:600;
+  display:flex;align-items:center;gap:6px;backdrop-filter:blur(3px)}
+.chip b{font-size:13.5px}
+.hero-chips{display:grid;grid-template-columns:repeat(auto-fit,minmax(96px,1fr));gap:7px;position:relative;z-index:1}
+.hero-chips .chip{justify-content:center;text-align:center;flex-direction:column;gap:1px;padding:8px 6px;line-height:1.25}
+.hero-chips .chip span{font-size:10.5px;opacity:.92;font-weight:600}
+.hero-chips .chip b{font-size:14px;font-weight:800}
+.chip.ok{background:rgba(255,255,255,.95);color:#0f766e}
+.chip.no{background:rgba(255,255,255,.95);color:#b91c1c}
+/* ---------- stats ---------- */
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}
+.stat{background:var(--card);border-radius:14px;padding:11px 12px;box-shadow:var(--shadow);border:1px solid rgba(226,232,240,.9)}
+.stat .k{font-size:11px;color:var(--muted);font-weight:600;margin-bottom:2px}
+.stat .v{font-size:16px;font-weight:800;letter-spacing:-.3px}
+.stat .v.sm{font-size:14px}
+.stat .v.good{color:var(--good)} .stat .v.bad{color:var(--bad)}
+/* ---------- progress ---------- */
+.bar{height:9px;background:#eef2f6;border-radius:99px;overflow:hidden;margin:8px 0 6px}
+.bar>i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#0d9488,#14b8a6);transition:width .4s}
+.bar>i.warn{background:linear-gradient(90deg,#f59e0b,#fbbf24)}
+.bar>i.bad{background:linear-gradient(90deg,#e11d48,#fb7185)}
+.bar-row{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);font-weight:600}
+/* ---------- insights ---------- */
+.ins{border:1px solid var(--line);border-radius:14px;padding:12px;margin-bottom:9px;background:#fcfdfe}
+.ins:last-child{margin-bottom:0}
+.ins.bad{background:var(--bad-soft);border-color:#fecdd3}
+.ins.warn{background:var(--warn-soft);border-color:#fde68a}
+.ins.good{background:var(--good-soft);border-color:#bbf7d0}
+.ins .it{display:flex;gap:9px;align-items:flex-start}
+.ins .ico{font-size:17px;line-height:1.3;flex:0 0 auto}
+.ins .tt{font-weight:700;font-size:13.5px}
+.ins .dd{font-size:12.5px;color:#334155;margin-top:3px}
+.ins .foot{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:9px;flex-wrap:wrap}
+.save-tag{font-size:11.5px;font-weight:800;color:var(--good);background:#fff;border:1px solid #bbf7d0;
+  border-radius:8px;padding:3px 8px}
+.mini{font-size:12px;font-weight:700;border-radius:9px;padding:6px 11px;background:var(--accent);color:#fff;transition:.15s}
+.mini:hover{background:var(--accent-dark)}
+.mini.ghost{background:#fff;color:var(--accent-dark);border:1px solid var(--accent)}
+.mini.ghost:hover{background:var(--accent-soft)}
+.mini:disabled{background:#e2e8f0;color:#94a3b8;cursor:default}
+/* ---------- lists ---------- */
+.tx{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid #f1f5f9}
+.tx:last-child{border-bottom:0}
+.tx .em{width:34px;height:34px;border-radius:11px;background:#f1f5f9;display:grid;place-items:center;font-size:16px;flex:0 0 auto}
+.tx .mid{flex:1;min-width:0}
+.tx .nm{font-size:13.5px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tx .sub{font-size:11px;color:var(--muted)}
+.tx .amt{font-weight:800;font-size:13.5px;white-space:nowrap}
+.tx .amt.in{color:var(--good)}
+.tx .del{color:#cbd5e1;font-size:15px;padding:4px 2px}
+.tx .del:hover{color:var(--bad)}
+.daysep{display:flex;justify-content:space-between;font-size:11.5px;font-weight:700;color:var(--muted);
+  background:#f8fafc;border-radius:8px;padding:5px 9px;margin:10px 0 2px}
+.empty{text-align:center;color:var(--muted);font-size:13px;padding:22px 10px}
+/* ---------- legend / donut ---------- */
+.donut-wrap{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.legend{flex:1;min-width:170px}
+.lg{display:flex;align-items:center;gap:8px;font-size:12.5px;padding:3px 0}
+.lg .dot{width:9px;height:9px;border-radius:3px;flex:0 0 auto}
+.lg .n{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lg .p{font-weight:700;color:#475569}
+/* ---------- bars ---------- */
+.hbars{display:flex;align-items:flex-end;gap:10px;height:130px;padding:6px 2px 0}
+.hbar{flex:1;display:flex;flex-direction:column;align-items:center;gap:5px;height:100%;justify-content:flex-end}
+.hbar .colwrap{flex:1;width:100%;display:flex;align-items:flex-end;justify-content:center}
+.hbar .col{width:100%;max-width:42px;background:linear-gradient(180deg,#14b8a6,#0d9488);border-radius:8px 8px 4px 4px;min-height:3px;transition:height .4s}
+.hbar.cur .col{background:linear-gradient(180deg,#0f766e,#134e4a)}
+.hbar .cap{font-size:10.5px;color:var(--muted);font-weight:700}
+.hbar .val{font-size:10.5px;font-weight:800;color:#334155}
+/* ---------- forms ---------- */
+label.f{display:block;font-size:12px;font-weight:700;color:#334155;margin:0 0 4px}
+.inp,select.inp,textarea.inp{width:100%;background:#f8fafc;border:1px solid var(--line);border-radius:11px;
+  padding:10px 12px;font-size:14px;outline:none;transition:.15s}
+.inp:focus{border-color:var(--accent);background:#fff;box-shadow:0 0 0 3px var(--accent-soft)}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.field{margin-bottom:11px}
+.seg{display:flex;gap:6px;background:#eef2f6;padding:4px;border-radius:12px}
+.seg button{flex:1;padding:8px;border-radius:9px;font-size:13px;font-weight:700;color:#64748b}
+.seg button.on{background:#fff;color:var(--accent-dark);box-shadow:0 1px 3px rgba(15,31,43,.12)}
+.seg button.on.exp{color:var(--bad)} .seg button.on.inc{color:var(--good)}
+/* ---------- modal ---------- */
+.overlay{position:fixed;inset:0;background:rgba(15,23,42,.45);display:none;align-items:flex-end;
+  justify-content:center;z-index:60;padding:0;backdrop-filter:blur(2px)}
+.overlay.on{display:flex}
+.sheet{background:#fff;width:100%;max-width:520px;border-radius:22px 22px 0 0;padding:18px 16px 22px;
+  max-height:92vh;overflow:auto;animation:up .22s ease-out}
+@keyframes up{from{transform:translateY(24px);opacity:.6}to{transform:none;opacity:1}}
+.sheet h3{font-size:16px;margin-bottom:14px;display:flex;justify-content:space-between;align-items:center}
+@media(min-width:620px){
+  .overlay{align-items:center;padding:24px}
+  .sheet{border-radius:22px;max-height:88vh;animation:pop .18s ease-out}
+  @keyframes pop{from{transform:scale(.97);opacity:.5}to{transform:none;opacity:1}}
+}
+.sheet .x{font-size:20px;color:#94a3b8;line-height:1}
+.btn{display:block;width:100%;padding:12px;border-radius:13px;font-size:14.5px;font-weight:800;background:var(--accent);color:#fff;transition:.15s}
+.btn:hover{background:var(--accent-dark)}
+.btn.ghost{background:#f1f5f9;color:#334155}
+.btn.ghost:hover{background:#e2e8f0}
+.btn.danger{background:var(--bad)}
+.btn.danger:hover{background:#be123c}
+.btn.row{display:flex;align-items:center;justify-content:center;gap:7px}
+/* ---------- fab ---------- */
+.fab{position:fixed;inset:auto 0 18px auto;right:calc(50% - 480px + 16px);z-index:40;
+  background:linear-gradient(145deg,#0d9488,#0f766e);color:#fff;border-radius:16px;padding:13px 18px;
+  font-weight:800;font-size:14px;box-shadow:0 14px 26px -12px #0f766e;display:flex;align-items:center;gap:7px}
+.fab:hover{filter:brightness(1.06)}
+@media(max-width:1000px){.fab{right:16px}}
+/* ---------- misc ---------- */
+.note{font-size:11.5px;color:var(--muted);line-height:1.6}
+.pill{display:inline-block;font-size:11px;font-weight:800;padding:2px 8px;border-radius:99px;background:#f1f5f9;color:#475569}
+.pill.bad{background:var(--bad-soft);color:#9f1239}
+.pill.good{background:var(--good-soft);color:#166534}
+.pill.warn{background:var(--warn-soft);color:#92400e}
+.banner{display:flex;align-items:center;gap:9px;background:var(--warn-soft);border:1px solid #fde68a;
+  border-radius:13px;padding:10px 12px;font-size:12.5px;margin-bottom:12px;font-weight:600;color:#78350f}
+.banner .sp{flex:1}
+table.tbl{width:100%;border-collapse:collapse;font-size:12.5px}
+table.tbl th{text-align:start;font-size:11px;color:var(--muted);font-weight:700;padding:6px 4px;border-bottom:1px solid var(--line)}
+table.tbl td{padding:7px 4px;border-bottom:1px solid #f1f5f9;font-weight:600}
+table.tbl tr:last-child td{border-bottom:0}
+.up{color:var(--bad);font-weight:800} .down{color:var(--good);font-weight:800}
+.toast{position:fixed;inset:auto 50% 86px auto;transform:translateX(50%) translateY(12px);background:#0f172a;color:#fff;
+  padding:10px 16px;border-radius:12px;font-size:13px;font-weight:700;opacity:0;pointer-events:none;transition:.25s;z-index:80;max-width:86vw;text-align:center}
+.toast.on{opacity:1;transform:translateX(50%)}
+details.help{border:1px solid var(--line);border-radius:13px;padding:11px 13px;background:#fcfdfe;margin-bottom:10px}
+details.help summary{font-size:13px;font-weight:700;cursor:pointer;color:var(--accent-dark)}
+details.help ol{margin:9px 0 0;padding-inline-start:18px;font-size:12.5px;color:#334155;line-height:1.75}
+details.help li{margin-bottom:3px}
+.income-row{display:flex;gap:8px;align-items:flex-end}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(max-width:560px){
+  .wrap{padding:12px 11px 96px}
+  .stats{grid-template-columns:1fr 1fr}
+  .hero .big{font-size:27px}
+  .row2{grid-template-columns:1fr}
+  .grid2{grid-template-columns:1fr}
+}
+@supports(padding:env(safe-area-inset-bottom)){
+  body{padding-top:env(safe-area-inset-top)}
+  .wrap{padding-bottom:calc(90px + env(safe-area-inset-bottom))}
+  .fab{bottom:calc(18px + env(safe-area-inset-bottom))}
+}
+@media print{
+  body{background:#fff}
+  .tabs,.head-actions,.monthbar,.fab,.no-print,.overlay,.toast{display:none !important}
+  .card,.hero{box-shadow:none;border:1px solid #ddd;break-inside:avoid}
+  .wrap{padding:0;max-width:100%}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div id="app"></div>
+</div>
+<div class="overlay" id="overlay"><div class="sheet" id="sheet"></div></div>
+<div class="toast" id="toast"></div>
+<script>
+(function(){
+'use strict';
+
+/* ==================== 1. TEXT ==================== */
+var I18N = {
+ar:{
+ app:'مصاريفي', sub:'فلوسك في إيدك',
+ tab_dash:'نظرة عامة', tab_tx:'المصاريف', tab_budget:'الميزانية', tab_save:'التوفير', tab_report:'التقارير',
+ prev:'السابق', next:'التالي', settings:'الإعدادات', lang:'EN',
+ add_expense:'أضف مصروف', add_income:'أضف دخل', add_tx:'إضافة حركة',
+ spent:'مصروف الشهر', income:'دخل الشهر', saved:'اللي فضل', rate:'نسبة التوفير',
+ not_set:'مش محدد', budget_left:'فاضل من الميزانية', of_budget:'من ميزانية',
+ daily:'مسموح لك في اليوم', days_left:'يوم فاضل', projected:'على الوتيرة دي آخر الشهر',
+ top_cats:'فلوسك رايحة فين', recent:'آخر الحركات', no_tx:'لسه مفيش حركات مسجّلة',
+ no_tx_hint:'سجّل أول مصروف وهتشوف هنا كل حاجة: فلوسك بتروح فين، وفاضل لك كام، وإزاي توفر.',
+ see_demo:'شوف مثال ببيانات تجريبية', clear_demo:'امسح بيانات المثال', demo_banner:'دي بيانات تجريبية عشان تشوف التطبيق شغال — مش بياناتك. امسحها وابدأ.',
+ amount:'المبلغ', cat:'الفئة', date:'التاريخ', note:'ملاحظة (اختياري)', method:'طريقة الدفع',
+ cash:'كاش', card:'كارت', save_btn:'حفظ', cancel:'إلغاء', del:'حذف', edit:'تعديل',
+ confirm_del:'متأكد إنك عايز تحذف الحركة دي؟',
+ insights:'أهم حاجات توفرلك فلوس', add_plan:'ضيف للخطة', in_plan:'في الخطة',
+ plan_title:'خطة التوفير بتاعتك', plan_empty:'لسه فاضية. ضيف من الاقتراحات فوق وهتشوف إجمالي اللي هتوفر.',
+ plan_monthly:'توفير شهري', plan_annual:'في السنة', plan_done:'خلصت',
+ subs_title:'اشتراكات ومصاريف متكررة', subs_note:'الاشتراك السنوي هو اللي بياكل الفلوس من غير ما تحس. ده اللي اكتشفته من حركاتك:',
+ subs_empty:'مفيش مصاريف متكررة واضحة لحد دلوقتي. سجّل شهرين على الأقل عشان أكتشفها.',
+ whatif_title:'لو قللت، توفر كام؟', whatif_cut:'لو قللت مصاريفك',
+ goal_title:'هدف التوفير', goal_none:'حدد هدف وهتابع معاك لحد ما توصله.',
+ goal_name:'اسم الهدف', goal_target:'المبلغ المطلوب', goal_saved:'اللي حوشته لحد دلوقتي',
+ goal_deadline:'آخر ميعاد (اختياري)', goal_add:'ضيف مبلغ للتوفير', goal_edit:'تعديل الهدف', goal_new:'اعمل هدف',
+ goal_need:'محتاج تحوش', goal_per_month:'في الشهر', goal_left:'فاضل', goal_done:'مبروك! وصلت للهدف 🎉',
+ budget_title:'الميزانية الشهرية', monthly_income:'دخل الشهر المتوقع', target_pct:'نسبة التوفير اللي عايزها',
+ budget_total:'إجمالي الميزانية', unallocated:'لسه مش موزّع', suggest:'اقترح من مصاريفي', 
+ budget_hint:'حدد سقف لكل فئة. أي فئة تعدّي السقف هتظهر بالأحمر على طول.',
+ income_needed:'اكتب دخلك الشهري الأول عشان أقدر أحسب الميزانية والتوفير صح.',
+ rule_title:'قاعدة 50 / 30 / 20', rule_body:'50% احتياجات، 30% كماليات، 20% توفير. تطبيقها على دخلك:',
+ needs:'احتياجات', wants:'كماليات', saving:'توفير',
+ report_title:'التقارير', six:'آخر ٦ شهور', by_cat:'تفصيل الفئات', cat:'الفئة', m_now:'الشهر ده', m_prev:'الشهر اللي فات', change:'التغيير',
+ export_csv:'نزّل CSV (إكسل)', export_json:'نسخة احتياطية (JSON)', import_json:'استرجاع نسخة', print:'طباعة / PDF',
+ backup_hint:'البيانات محفوظة في المتصفح اللي فتحت منه الملف. نزّل نسخة احتياطية كل فترة عشان تبقى في أمان.',
+ backup_now:'نزّل نسخة احتياطية', stats:'عندك {n} حركة مسجّلة.',
+ help_title:'إزاي تستخدمه', clear_all:'امسح كل البيانات', currency:'العملة', language:'اللغة',
+ search:'دوّر', all:'الكل', all_cats:'كل الفئات', type:'النوع', expense:'مصروف', income_t:'دخل',
+ install:'تثبيت التطبيق', installed:'اتثبت على جهازك', install_hint:'ثبّت التطبيق على الشاشة الرئيسية ويفتح زي أي أبليكيشن من غير متصفح، وشغال أوفلاين.',
+ install_android:'أندرويد (كروم): من قائمة ⋮ فوق يمين → «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية».',
+ install_ios:'آيفون (سفاري): زرار المشاركة → «إضافة إلى الشاشة الرئيسية».',
+ install_desktop:'كمبيوتر (كروم/إيدج): أيقونة التثبيت في شريط العنوان، أو ⋮ → «تثبيت مصاريفي».',
+ month_total:'إجمالي الشهر', no_results:'مفيش نتائج', 
+ nav_hint:'التطبيق شغال أوفلاين على الكمبيوتر والموبايل.',
+ ins_over:'تعديت ميزانية «{c}» بـ {x}', ins_over_d:'صرفت {s} والسقف {b}. رجّعها للسقف وانت وفرت الفرق على طول.',
+ ins_jump:'«{c}» زاد {p}% عن الشهر اللي فات', ins_jump_d:'الشهر ده {a}، والشهر اللي فات {b}. الفرق {x} تقدر تحوشه.',
+ ins_sub:'عندك اشتراكات متكررة بـ {x} في الشهر', ins_sub_d:'يعني {y} في السنة على {n} اشتراك. كل واحد تلغيه بيسيب فلوس في جيبك.',
+ ins_small:'مصاريف صغيرة كتير: {n} حركة بـ {x}', ins_small_d:'مصاريف تحت {t} بتتجمع بسرعة. لو قللت نصها توفر {y} في الشهر.',
+ ins_wants:'الكماليات {p}% من مصاريفك', ins_wants_d:'المناسب 30%. الزيادة {x} في الشهر تقدر تحولها للتوفير.',
+ ins_pace:'على الوتيرة دي هتصرف {x} الشهر ده', ins_pace_d:'ده {y} أكتر من ميزانيتك. باقي {d} يوم، مسموح لك {a} في اليوم.',
+ ins_rate:'نسبة توفيرك {p}% والداخل {x}', ins_rate_d:'لو وصلت لـ {t}% هتوفر {y} زيادة في الشهر.',
+ ins_top:'«{c}» أكبر بند في مصاريفك', ins_top_d:'بتصرف {x} في الشهر = {y} في السنة. تقليل 10% بس = {z} في السنة.',
+ ins_dup:'في حركات ممكن تكون متكررة بالغلط', ins_dup_d:'{n} حركة بنفس اليوم والمبلغ والفئة. راجعها قبل ما تحسبها.',
+ ins_noinc:'مسجّلتش دخل الشهر ده', ins_noinc_d:'من غير الدخل مش هعرف أحسب نسبة التوفير ولا الفاضل من فلوسك. اضغط «أضف دخل».',
+ tip1:'حوّل مبلغ التوفير أول الشهر مش آخره. اللي بيفضل آخر الشهر غالبًا بيبقى صفر.',
+ tip2:'استنى ٢٤ ساعة على أي حاجة فوق ٥٠٠ جنيه. أغلب الشرا بيبان مش ضروري بعد يوم.',
+ tip3:'كل اشتراك مش بتستخدمه ٣ مرات في الشهر = فلوس مرمية.',
+ tip4:'سجّل المصروف وقت ما يحصل. التسجيل بعد يومين بيبقى تخمين.',
+ err_amount:'اكتب مبلغ أكبر من صفر', err_cat:'اختار فئة', saved_ok:'اتحفظ', del_ok:'اتحذف',
+ imported:'البيانات اترجعت', import_bad:'الملف مش صالح', cleared:'اتمسح'
+},
+en:{
+ app:'Masareef', sub:'know where your money goes',
+ tab_dash:'Overview', tab_tx:'Expenses', tab_budget:'Budget', tab_save:'Savings', tab_report:'Reports',
+ prev:'Prev', next:'Next', settings:'Settings', lang:'ع',
+ add_expense:'Add expense', add_income:'Add income', add_tx:'Add entry',
+ spent:'Spent this month', income:'Income this month', saved:'Left over', rate:'Savings rate',
+ not_set:'not set', budget_left:'Left in budget', of_budget:'of budget',
+ daily:'Daily allowance', days_left:'days left', projected:'projected month end',
+ top_cats:'Where your money goes', recent:'Recent activity', no_tx:'No entries yet',
+ no_tx_hint:'Log your first expense and you will see where the money goes, what is left, and how to save.',
+ see_demo:'See a demo with sample data', clear_demo:'Remove sample data', demo_banner:'This is sample data so you can see the app working — not your money. Clear it and start.',
+ amount:'Amount', cat:'Category', date:'Date', note:'Note (optional)', method:'Payment',
+ cash:'Cash', card:'Card', save_btn:'Save', cancel:'Cancel', del:'Delete', edit:'Edit',
+ confirm_del:'Delete this entry?',
+ insights:'Biggest savings wins', add_plan:'Add to plan', in_plan:'In plan',
+ plan_title:'Your savings plan', plan_empty:'Empty for now. Add from the suggestions above to see your total.',
+ plan_monthly:'Monthly saving', plan_annual:'Per year', plan_done:'Done',
+ subs_title:'Subscriptions & recurring', subs_note:'The yearly price is what really bites. Found from your entries:',
+ subs_empty:'No clear recurring charges yet. Log two months and they will show up.',
+ whatif_title:'What if you cut?', whatif_cut:'If you cut spending by',
+ goal_title:'Savings goal', goal_none:'Set a goal and I will track it with you.',
+ goal_name:'Goal name', goal_target:'Target amount', goal_saved:'Saved so far',
+ goal_deadline:'Deadline (optional)', goal_add:'Add to savings', goal_edit:'Edit goal', goal_new:'New goal',
+ goal_need:'You need to save', goal_per_month:'per month', goal_left:'left', goal_done:'You hit your goal! 🎉',
+ budget_title:'Monthly budget', monthly_income:'Expected monthly income', target_pct:'Savings target',
+ budget_total:'Total budget', unallocated:'Not allocated yet', suggest:'Suggest from my spending',
+ budget_hint:'Set a cap per category. Anything over shows in red right away.',
+ income_needed:'Enter your monthly income first so budget and savings math works.',
+ rule_title:'The 50 / 30 / 20 rule', rule_body:'50% needs, 30% wants, 20% savings. On your income:',
+ needs:'Needs', wants:'Wants', saving:'Savings',
+ report_title:'Reports', six:'Last 6 months', by_cat:'By category', cat:'Category', m_now:'This month', m_prev:'Last month', change:'Change',
+ export_csv:'Download CSV (Excel)', export_json:'Backup (JSON)', import_json:'Restore backup', print:'Print / PDF',
+ backup_hint:'Data lives in the browser you opened this file with. Download a backup now and then to be safe.',
+ backup_now:'Download backup', stats:'{n} entries logged.',
+ help_title:'How to use', clear_all:'Clear all data', currency:'Currency', language:'Language',
+ search:'Search', all:'All', all_cats:'All categories', type:'Type', expense:'Expense', income_t:'Income',
+ install:'Install app', installed:'Installed', install_hint:'Install it on your home screen so it opens like a real app, and it works offline.',
+ install_android:'Android (Chrome): menu ⋮ → “Install app” or “Add to Home screen”.',
+ install_ios:'iPhone (Safari): Share → “Add to Home Screen”.',
+ install_desktop:'Desktop (Chrome/Edge): the install icon in the address bar, or ⋮ → “Install Masareef”.',
+ month_total:'Month total', no_results:'No results',
+ nav_hint:'Works offline on desktop and phone.',
+ ins_over:'Over budget on “{c}” by {x}', ins_over_d:'You spent {s} against a cap of {b}. Pull it back and you keep the difference.',
+ ins_jump:'“{c}” up {p}% vs last month', ins_jump_d:'{a} this month vs {b} last month. That {x} difference is savable.',
+ ins_sub:'Recurring charges cost {x} a month', ins_sub_d:'That is {y} a year across {n} items. Each one you drop stays in your pocket.',
+ ins_small:'Lots of small spends: {n} entries, {x}', ins_small_d:'Charges under {t} add up fast. Halving them saves {y} a month.',
+ ins_wants:'Wants are {p}% of your spending', ins_wants_d:'30% is the norm. That extra {x} a month could go to savings.',
+ ins_pace:'At this pace you will spend {x} this month', ins_pace_d:'That is {y} over budget. {d} days left, {a} a day keeps you inside.',
+ ins_rate:'Savings rate {p}%, income {x}', ins_rate_d:'Reaching {t}% saves {y} more a month.',
+ ins_top:'“{c}” is your biggest line', ins_top_d:'{x} a month = {y} a year. Cutting 10% alone is {z} a year.',
+ ins_dup:'Possible duplicate entries', ins_dup_d:'{n} entries share a date, amount and category. Check them.',
+ ins_noinc:'No income logged this month', ins_noinc_d:'Without income I cannot compute savings rate or what is left. Tap “Add income”.',
+ tip1:'Move savings out at the start of the month, not the end. What is left at month end is usually nothing.',
+ tip2:'Wait 24 hours on anything over 500. Most purchases look unnecessary a day later.',
+ tip3:'Any subscription you do not use 3 times a month is money thrown away.',
+ tip4:'Log the expense when it happens. Two days later it is a guess.',
+ err_amount:'Enter an amount above zero', err_cat:'Pick a category', saved_ok:'Saved', del_ok:'Deleted',
+ imported:'Backup restored', import_bad:'Invalid file', cleared:'Cleared'
+}};
+var LANG='ar';
+function t(k){ var d=I18N[LANG]||I18N.ar; return d[k]!=null?d[k]:(I18N.ar[k]!=null?I18N.ar[k]:k); }
+function tf(k,o){ var s=t(k); for(var p in o){ s=s.split('{'+p+'}').join(o[p]); } return s; }
+
+/* ==================== 2. CATEGORIES ==================== */
+var CATS=[
+ {id:'food',   ar:'أكل وشرب',      en:'Food & drink',  emoji:'🍽️', kind:'need', color:'#0d9488'},
+ {id:'grocery',ar:'سوبر ماركت',    en:'Groceries',     emoji:'🛒', kind:'need', color:'#0ea5e9'},
+ {id:'transport',ar:'مواصلات',     en:'Transport',     emoji:'🚗', kind:'need', color:'#6366f1'},
+ {id:'bills',  ar:'فواتير ومرافق', en:'Bills',         emoji:'💡', kind:'bill', color:'#f59e0b'},
+ {id:'rent',   ar:'إيجار',         en:'Rent',          emoji:'🏠', kind:'bill', color:'#a855f7'},
+ {id:'health', ar:'صحة',           en:'Health',        emoji:'💊', kind:'need', color:'#ef4444'},
+ {id:'edu',    ar:'تعليم وكورسات', en:'Education',     emoji:'📚', kind:'need', color:'#0f766e'},
+ {id:'shopping',ar:'تسوق وملابس',  en:'Shopping',      emoji:'🛍️', kind:'want', color:'#ec4899'},
+ {id:'fun',    ar:'ترفيه وخروجات', en:'Fun & outings', emoji:'🎬', kind:'want', color:'#8b5cf6'},
+ {id:'subs',   ar:'اشتراكات',      en:'Subscriptions', emoji:'📱', kind:'bill', color:'#0891b2'},
+ {id:'family', ar:'أهل ومساعدة',   en:'Family & giving',emoji:'❤️', kind:'need', color:'#f43f5e'},
+ {id:'other',  ar:'مصاريف تانية',  en:'Other',         emoji:'📦', kind:'want', color:'#64748b'}
+];
+var INCS=[
+ {id:'salary', ar:'راتب', en:'Salary', emoji:'💼'},
+ {id:'freelance', ar:'شغل حر', en:'Freelance', emoji:'🧾'},
+ {id:'other_in', ar:'دخل تاني', en:'Other income', emoji:'➕'}
+];
+function cat(id){ for(var i=0;i<CATS.length;i++) if(CATS[i].id===id) return CATS[i]; return CATS[CATS.length-1]; }
+function inc(id){ for(var i=0;i<INCS.length;i++) if(INCS[i].id===id) return INCS[i]; return INCS[INCS.length-1]; }
+function cname(c){ return LANG==='ar'?c.ar:c.en; }
+function catName(id){ return cname(cat(id)); }
+
+/* ==================== 3. UTILS ==================== */
+var MA=['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
+var ME=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+var DA=['الأحد','الاتنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'];
+var DE=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+function pad(n){ return n<10?('0'+n):(''+n); }
+function todayStr(){ var d=new Date(); return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate()); }
+function curMonth(){ return todayStr().slice(0,7); }
+function daysIn(ym){ var p=ym.split('-'); return new Date(+p[0], +p[1], 0).getDate(); }
+function shiftMonth(ym,d){ var p=ym.split('-'); var dt=new Date(+p[0], +p[1]-1+d, 1); return dt.getFullYear()+'-'+pad(dt.getMonth()+1); }
+function monthLabel(ym){ var p=ym.split('-'); return (LANG==='ar'?MA[+p[1]-1]:ME[+p[1]-1])+' '+p[0]; }
+function shortMonth(ym){ var p=ym.split('-'); return LANG==='ar'?MA[+p[1]-1]:ME[+p[1]-1]; }
+function dateLabel(ds){
+  var p=ds.split('-'); var dt=new Date(+p[0], +p[1]-1, +p[2]);
+  var wd=LANG==='ar'?DA[dt.getDay()]:DE[dt.getDay()];
+  return wd+' '+(+p[2])+' '+(LANG==='ar'?MA[+p[1]-1]:ME[+p[1]-1]);
+}
+function esc(s){ return String(s==null?'':s).replace(/[&<>"']/g,function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+function num(n){ n=Math.round((+n||0)*100)/100; try{ return new Intl.NumberFormat(LANG==='ar'?'ar-EG-u-nu-latn':'en-US',{maximumFractionDigits:2}).format(n); }catch(e){ return String(n); } }
+function money(n){ return num(n)+' '+(state?state.cur:'ج.م'); }
+function moneyR(n){ return num(Math.round(n))+' '+(state?state.cur:'ج.م'); }
+function pct(n){ return num(Math.round(n))+'%'; }
+function uid(){ return 'x'+Date.now().toString(36)+Math.random().toString(36).slice(2,7); }
+function sum(a,f){ var s=0; for(var i=0;i<a.length;i++) s+=f(a[i]); return s; }
+function clamp(n,a,b){ return Math.max(a,Math.min(b,n)); }
+function daysLeftIn(ym){
+  var c=curMonth();
+  if(ym<c) return 0; if(ym>c) return daysIn(ym);
+  return daysIn(ym)-new Date().getDate()+1;
+}
+
+/* ==================== 4. STATE ==================== */
+var KEY='masareef.v1';
+var state=null, memOnly=false;
+function fresh(){
+  return {v:1, lang:'ar', cur:'ج.م', income:0, targetPct:20, month:curMonth(),
+    tx:[], budgets:{}, plan:[], goal:null, lastBackup:null, tab:'dash', filter:{q:'',cat:'all',kind:'all'}};
+}
+function load(){
+  try{
+    var raw=localStorage.getItem(KEY);
+    if(raw){ var s=JSON.parse(raw); if(s&&s.tx) return fix(s); }
+  }catch(e){ memOnly=true; }
+  return fresh();
+}
+function fix(s){
+  var f=fresh();
+  for(var k in f){ if(s[k]===undefined) s[k]=f[k]; }
+  if(!s.filter) s.filter=f.filter;
+  if(!s.month) s.month=curMonth();
+  if(!Array.isArray(s.tx)) s.tx=[];
+  if(!s.budgets) s.budgets={};
+  if(!Array.isArray(s.plan)) s.plan=[];
+  return s;
+}
+function save(){
+  if(memOnly) return;
+  try{ localStorage.setItem(KEY, JSON.stringify(state)); }
+  catch(e){ memOnly=true; toast(LANG==='ar'?'المتصفح رافض يحفظ تلقائي — نزّل نسخة احتياطية':'Browser refused to save — download a backup'); }
+}
+
+/* ==================== 5. CALCULATIONS ==================== */
+function txOf(ym,kind){ return state.tx.filter(function(x){ return x.d.slice(0,7)===ym && (!kind||x.kind===kind); }); }
+function spentIn(ym){ return sum(txOf(ym,'expense'),function(x){ return x.amt; }); }
+function spentUntil(ym,maxDay){
+  return sum(state.tx.filter(function(x){ return x.kind==='expense'&&x.d.slice(0,7)===ym&&(!maxDay||+x.d.slice(8,10)<=maxDay); }),function(x){ return x.amt; });
+}
+function byCatUntil(ym,maxDay){
+  var m={};
+  state.tx.forEach(function(x){
+    if(x.kind!=='expense') return;
+    if(x.d.slice(0,7)!==ym) return;
+    if(maxDay && +x.d.slice(8,10)>maxDay) return;
+    m[x.cat]=(m[x.cat]||0)+x.amt;
+  });
+  return m;
+}
+function incomeIn(ym){
+  var v=sum(txOf(ym,'income'),function(x){ return x.amt; });
+  return v;
+}
+function expectedIncome(){ return state.income||0; }
+function byCat(ym){
+  var m={};
+  txOf(ym,'expense').forEach(function(x){ m[x.cat]=(m[x.cat]||0)+x.amt; });
+  return m;
+}
+function budgetTotal(){
+  var s=0; for(var k in state.budgets){ if(state.budgets[k]>0) s+=state.budgets[k]; }
+  return s;
+}
+function catBudget(id){ return +state.budgets[id]||0; }
+function savingsOf(ym){
+  var inc=incomeIn(ym), exp=spentIn(ym);
+  var base=inc>0?inc:expectedIncome();
+  return {inc:inc, exp:exp, base:base, left:base-exp, rate:base>0?(base-exp)/base*100:0};
+}
+function detectRecurring(){
+  var g={};
+  state.tx.forEach(function(x){
+    if(x.kind!=='expense') return;
+    var n=(x.note||'').trim();
+    if(!n) return;
+    if(['subs','bills','rent'].indexOf(x.cat)<0) return;
+    var k=normNote(n);
+    if(k.length<3) return;
+    (g[k]=g[k]||{key:k,label:n,months:{},amts:[],cat:x.cat});
+    g[k].months[x.d.slice(0,7)]=1; g[k].amts.push(x.amt);
+  });
+  var out=[];
+  for(var k in g){
+    var o=g[k], mc=Object.keys(o.months).length;
+    if(mc<2) continue;
+    var mx=Math.max.apply(null,o.amts), mn=Math.min.apply(null,o.amts);
+    if(mx>mn*1.8) continue;
+    var avg=sum(o.amts,function(v){return v;})/o.amts.length;
+    out.push({label:o.label, cat:o.cat, monthly:avg, months:mc, annual:avg*12});
+  }
+  out.sort(function(a,b){ return b.monthly-a.monthly; });
+  return out;
+}
+function normNote(s){
+  return s.toLowerCase().replace(/[0-9٠-٩]/g,'').replace(/[^\u0600-\u06FFa-z ]/g,' ').replace(/\s+/g,' ').trim().slice(0,22);
+}
+function insights(){
+  var ym=state.month, out=[], c=curMonth();
+  var partial=(ym===c), maxDay=partial?new Date().getDate():0;
+  var exp=spentIn(ym), bc=byCat(ym), prev=shiftMonth(ym,-1);
+  var bp=byCatUntil(prev,maxDay), expPrev=spentUntil(prev,maxDay);
+  var inc=incomeIn(ym)||expectedIncome();
+  var bt=budgetTotal();
+  var M=function(n){ return num(Math.round(n))+' '+state.cur; };
+
+  CATS.forEach(function(ct){
+    var b=catBudget(ct.id); if(b<=0) return;
+    var sc=bc[ct.id]||0;
+    if(sc>b){
+      out.push({id:'over:'+ct.id, tone:'bad', emoji:'🚨', m:sc-b,
+        title:tf('ins_over',{c:cname(ct),x:M(sc-b)}),
+        detail:tf('ins_over_d',{s:M(sc),b:M(b)})});
+    }
+  });
+
+  if(!partial || maxDay>=5){
+    var jumps=[];
+    CATS.forEach(function(ct){
+      var a=bc[ct.id]||0, b=bp[ct.id]||0;
+      if(b<50||a<100) return;
+      var d=a-b, pc=d/b*100;
+      if(d>=150 && pc>=25) jumps.push({ct:ct,a:a,b:b,d:d,pc:pc});
+    });
+    jumps.sort(function(x,y){ return y.d-x.d; }).slice(0,2).forEach(function(j){
+      out.push({id:'jump:'+j.ct.id, tone:'warn', emoji:'📈', m:j.d,
+        title:tf('ins_jump',{c:cname(j.ct),p:Math.round(j.pc)}),
+        detail:tf('ins_jump_d',{a:M(j.a),b:M(j.b),x:M(j.d)})});
+    });
+  }
+
+  var rec=detectRecurring(), recTot=sum(rec,function(r){ return r.monthly; });
+  if(rec.length>=2 && recTot>0){
+    out.push({id:'subs', tone:'warn', emoji:'📱', m:recTot*0.5,
+      title:tf('ins_sub',{x:M(recTot)}),
+      detail:tf('ins_sub_d',{y:M(recTot*12),n:rec.length})});
+  }
+
+  var smallCap=Math.max(60,Math.round((inc||10000)*0.008));
+  var smalls=txOf(ym,'expense').filter(function(x){ return x.amt<=smallCap; });
+  var smTot=sum(smalls,function(x){ return x.amt; });
+  if(smalls.length>=6 && smTot>0){
+    out.push({id:'small', tone:'warn', emoji:'☕', m:smTot*0.5,
+      title:tf('ins_small',{n:smalls.length,x:M(smTot)}),
+      detail:tf('ins_small_d',{t:M(smallCap),y:M(smTot*0.5)})});
+  }
+
+  if(exp>0 && inc>0){
+    var w=0; CATS.forEach(function(ct){ if(ct.kind==='want') w+=bc[ct.id]||0; });
+    var wp=w/exp*100;
+    if(wp>35){
+      var excess=w-0.30*exp;
+      out.push({id:'wants', tone:'warn', emoji:'🛍️', m:excess,
+        title:tf('ins_wants',{p:Math.round(wp)}),
+        detail:tf('ins_wants_d',{x:M(excess)})});
+    }
+  }
+
+  if(partial && bt>0 && exp>0){
+    var day=new Date().getDate(), dim=daysIn(ym);
+    var proj=exp/day*dim;
+    if(proj>bt){
+      var dl=daysLeftIn(ym);
+      out.push({id:'pace:'+ym, tone:'bad', emoji:'⏳', m:proj-bt,
+        title:tf('ins_pace',{x:M(proj)}),
+        detail:tf('ins_pace_d',{y:M(proj-bt),d:dl,a:M(Math.max(0,(bt-exp)/Math.max(1,dl)))})});
+    }
+  }
+
+  if(inc>0 && exp>0){
+    var rate=(inc-exp)/inc*100, target=+state.targetPct||20;
+    if(rate<target){
+      var gap=(target/100)*inc-(inc-exp);
+      out.push({id:'rate', tone:rate<0?'bad':'warn', emoji:'🎯', m:gap,
+        title:tf('ins_rate',{p:Math.round(rate),x:M(inc)}),
+        detail:tf('ins_rate_d',{t:target,y:M(gap)})});
+    }
+  }
+
+  var top=Object.keys(bc).sort(function(a,b){ return bc[b]-bc[a]; })[0];
+  if(top && bc[top]>0 && exp>0 && (bc[top]/exp*100)>=20){
+    out.push({id:'top:'+top, tone:'', emoji:'🔍', m:bc[top]*0.1,
+      title:tf('ins_top',{c:catName(top)}),
+      detail:tf('ins_top_d',{x:M(bc[top]),y:M(bc[top]*12),z:M(bc[top]*12*0.1)})});
+  }
+
+  var seen={}, dups=0;
+  txOf(ym,'expense').forEach(function(x){
+    var k=x.d+'|'+x.amt+'|'+x.cat;
+    if(seen[k]) dups++; else seen[k]=1;
+  });
+  if(dups>0){
+    out.push({id:'dup', tone:'', emoji:'👀', m:0,
+      title:tf('ins_dup',{}), detail:tf('ins_dup_d',{n:dups})});
+  }
+
+  if(partial && incomeIn(ym)===0 && expectedIncome()===0){
+    out.push({id:'noinc', tone:'', emoji:'ℹ️', m:0,
+      title:t('ins_noinc'), detail:t('ins_noinc_d'), noPlan:true});
+  }
+
+  out.sort(function(a,b){ return (b.m||0)-(a.m||0); });
+  return out;
+}
+
+/* ==================== 6. CHART HELPERS ==================== */
+function arcPath(cx,cy,r,r2,a0,a1){
+  var full=(a1-a0)>=(Math.PI*2-0.001);
+  if(full) a1=a0+Math.PI*2-0.002;
+  function pt(rad,a){ return [cx+rad*Math.cos(a), cy+rad*Math.sin(a)]; }
+  var p0=pt(r,a0),p1=pt(r,a1),p2=pt(r2,a1),p3=pt(r2,a0);
+  var lg=(a1-a0)>Math.PI?1:0;
+  return 'M'+p0[0].toFixed(2)+' '+p0[1].toFixed(2)+' A'+r+' '+r+' 0 '+lg+' 1 '+p1[0].toFixed(2)+' '+p1[1].toFixed(2)+
+         ' L'+p2[0].toFixed(2)+' '+p2[1].toFixed(2)+' A'+r2+' '+r2+' 0 '+lg+' 0 '+p3[0].toFixed(2)+' '+p3[1].toFixed(2)+' Z';
+}
+function donut(bc,total){
+  var size=170, cx=size/2, cy=size/2, r=size/2-4, r2=r*0.63;
+  var items=Object.keys(bc).filter(function(k){ return bc[k]>0; })
+    .sort(function(a,b){ return bc[b]-bc[a]; })
+    .map(function(k){ return {id:k,label:catName(k),value:bc[k],color:cat(k).color}; });
+  if(!items.length) return '<div class="empty">'+t('no_tx')+'</div>';
+  var a=-Math.PI/2, paths='';
+  items.forEach(function(it){
+    var ang=it.value/total*Math.PI*2;
+    paths+='<path d="'+arcPath(cx,cy,r,r2,a,a+ang)+'" fill="'+it.color+'"></path>';
+    a+=ang;
+  });
+  var svg='<svg viewBox="0 0 '+size+' '+size+'" width="'+size+'" height="'+size+'" role="img">'+paths+
+    '<circle cx="'+cx+'" cy="'+cy+'" r="'+r2+'" fill="#fff"/>'+
+    '<text x="'+cx+'" y="'+(cy-2)+'" text-anchor="middle" font-size="15" font-weight="800" fill="#0f1f2b">'+esc(num(total))+'</text>'+
+    '<text x="'+cx+'" y="'+(cy+14)+'" text-anchor="middle" font-size="9" font-weight="700" fill="#64748b">'+esc(state.cur)+'</text>'+
+    '</svg>';
+  var leg='<div class="legend">';
+  items.slice(0,6).forEach(function(it){
+    var p=it.value/total*100;
+    leg+='<div class="lg"><span class="dot" style="background:'+it.color+'"></span>'+
+      '<span class="n">'+esc(it.label)+'</span><span class="p">'+num(Math.round(p))+'%</span></div>';
+  });
+  if(items.length>6) leg+='<div class="lg"><span class="n" style="color:#94a3b8">+'+(items.length-6)+'</span></div>';
+  leg+='</div>';
+  return '<div class="donut-wrap">'+svg+leg+'</div>';
+}
+function hbars(months){
+  var max=Math.max.apply(null,months.map(function(m){ return m.value; }))||1;
+  var h='<div class="hbars">';
+  months.forEach(function(m){
+    var hp=Math.max(2,Math.round(m.value/max*100));
+    h+='<div class="hbar'+(m.cur?' cur':'')+'">'+
+       '<div class="val">'+(m.value>0?esc(num(Math.round(m.value))):'—')+'</div>'+
+       '<div class="colwrap"><div class="col" style="height:'+hp+'%"></div></div>'+
+       '<div class="cap">'+esc(m.label)+'</div></div>';
+  });
+  return h+'</div>';
+}
+
+/* ==================== 7. VIEWS ==================== */
+function render(){
+  LANG=state.lang==='en'?'en':'ar';
+  document.documentElement.lang=LANG;
+  document.documentElement.dir=(LANG==='en'?'ltr':'rtl');
+  var v='';
+  if(state.tab==='dash') v=viewDash();
+  else if(state.tab==='tx') v=viewTx();
+  else if(state.tab==='budget') v=viewBudget();
+  else if(state.tab==='save') v=viewSave();
+  else v=viewReport();
+  var tabs=[['dash','tab_dash'],['tx','tab_tx'],['budget','tab_budget'],['save','tab_save'],['report','tab_report']];
+  var tabHtml='<div class="tabs no-print">';
+  tabs.forEach(function(x){
+    tabHtml+='<button class="tab'+(state.tab===x[0]?' on':'')+'" data-act="tab" data-tab="'+x[0]+'">'+esc(t(x[1]))+'</button>';
+  });
+  tabHtml+='</div>';
+  var fab=(state.tab==='dash'||state.tab==='tx')
+    ? '<button class="fab no-print" data-act="new-tx">＋ '+esc(t('add_expense'))+'</button>' : '';
+  document.getElementById('app').innerHTML=
+    '<div class="top">'+
+      '<div class="brand"><div class="logo">💰</div><div><h1>'+esc(t('app'))+'</h1>'+
+        '<div class="sub">'+esc(t('sub'))+'</div></div></div>'+
+      '<div class="head-actions no-print">'+
+        '<button class="icon-btn small" data-act="lang" title="'+esc(t('language'))+'">'+esc(t('lang'))+'</button>'+
+        '<button class="icon-btn" data-act="install" title="'+esc(t('install'))+'">⤓</button>'+
+        '<button class="icon-btn" data-act="settings" title="'+esc(t('settings'))+'">⚙️</button>'+
+      '</div>'+
+    '</div>'+
+    '<div class="monthbar no-print">'+
+      '<button class="mbtn" data-act="prev">'+esc(t('prev'))+'</button>'+
+      '<span class="mname">'+esc(monthLabel(state.month))+'</span>'+
+      '<button class="mbtn" data-act="next">'+esc(t('next'))+'</button>'+
+    '</div>'+
+    tabHtml+v+fab;
+  window.scrollTo(0,0);
+}
+
+function viewDash(){
+  var ym=state.month, s=savingsOf(ym), bt=budgetTotal(), dl=daysLeftIn(ym);
+  var bc=byCat(ym), totalExp=s.exp;
+  var remain=bt-s.exp;
+  var daily=dl>0?Math.max(0,remain)/dl:0;
+  var day=new Date().getDate(), dim=daysIn(ym);
+  var proj=(ym===curMonth()&&day>0)?(s.exp/day*dim):s.exp;
+  var h='';
+  if(hasDemo()) h+='<div class="banner"><span class="sp">'+esc(t('demo_banner'))+'</span><button class="mini ghost" data-act="clear-demo">'+esc(t('clear_demo'))+'</button></div>';
+
+  h+='<div class="hero">'+
+    '<div class="lbl">'+esc(t('spent'))+' · '+esc(monthLabel(ym))+'</div>'+
+    '<div class="big">'+esc(num(s.exp))+'<span>'+esc(state.cur)+'</span></div>'+
+    '<div class="hero-chips">'+
+      '<div class="chip"><span>'+esc(t('income'))+'</span><b>'+esc(s.base>0?num(s.base):t('not_set'))+'</b></div>'+
+      '<div class="chip '+(s.left>=0?'ok':'no')+'"><span>'+esc(t('saved'))+'</span><b>'+esc(num(s.left))+'</b></div>'+
+      '<div class="chip"><span>'+esc(t('rate'))+'</span><b>'+(s.base>0?esc(pct(s.rate)):'—')+'</b></div>'+
+    '</div>'+
+  '</div>';
+
+  if(bt>0){
+    var p=clamp(s.exp/bt*100,0,999);
+    var cls=p>100?'bad':(p>80?'warn':'');
+    h+='<div class="card">'+
+      '<div class="card-h"><h3>'+esc(t('budget_left'))+'</h3><span class="hint">'+esc(num(bt))+' '+esc(state.cur)+'</span></div>'+
+      '<div class="bar-row"><span>'+esc(num(Math.max(0,remain)))+' '+esc(state.cur)+'</span><span>'+esc(pct(p))+'</span></div>'+
+      '<div class="bar"><i class="'+cls+'" style="width:'+clamp(p,0,100)+'%"></i></div>'+
+      '<div class="bar-row" style="margin-top:8px"><span>'+esc(t('daily'))+': <b style="color:#0f766e">'+esc(num(Math.round(daily)))+' '+esc(state.cur)+'</b></span>'+
+        '<span>'+esc(dl)+' '+esc(t('days_left'))+'</span></div>'+
+      (proj>bt?'<div class="note" style="margin-top:7px;color:#b91c1c;font-weight:700">'+esc(t('projected'))+': '+esc(num(Math.round(proj)))+' '+esc(state.cur)+'</div>':'')+
+    '</div>';
+  } else if(totalExp>0){
+    h+='<div class="card tight"><div class="note">'+esc(t('income_needed'))+' <button class="mini" data-act="tab" data-tab="budget" style="margin-inline-start:6px">'+esc(t('tab_budget'))+'</button></div></div>';
+  }
+
+  if(!state.tx.length){
+    h+='<div class="card"><div class="empty">'+
+      '<div style="font-size:34px;margin-bottom:8px">🧾</div>'+
+      '<div style="font-weight:800;color:#0f1f2b;font-size:14.5px">'+esc(t('no_tx'))+'</div>'+
+      '<div style="margin:6px 0 14px">'+esc(t('no_tx_hint'))+'</div>'+
+      '<div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap">'+
+        '<button class="mini" data-act="new-tx">＋ '+esc(t('add_expense'))+'</button>'+
+        '<button class="mini ghost" data-act="demo">'+esc(t('see_demo'))+'</button>'+
+      '</div></div></div>';
+    return h;
+  }
+
+  var ins=insights().slice(0,3);
+  if(ins.length){
+    h+='<div class="card"><div class="card-h"><h3>💡 '+esc(t('insights'))+'</h3>'+
+      '<button class="hint" data-act="tab" data-tab="save" style="color:#0f766e;font-weight:700">'+esc(t('tab_save'))+' ›</button></div>';
+    ins.forEach(function(i){ h+=insightCard(i); });
+    h+='</div>';
+  }
+
+  if(totalExp>0){
+    h+='<div class="card"><div class="card-h"><h3>'+esc(t('top_cats'))+'</h3><span class="hint">'+esc(monthLabel(ym))+'</span></div>'+donut(bc,totalExp)+'</div>';
+  }
+
+  var recent=state.tx.filter(function(x){ return x.d.slice(0,7)===ym; })
+    .sort(function(a,b){ return a.d<b.d?1:(a.d>b.d?-1:0); }).slice(0,6);
+  if(recent.length){
+    h+='<div class="card"><div class="card-h"><h3>'+esc(t('recent'))+'</h3>'+
+      '<button class="hint" data-act="tab" data-tab="tx" style="color:#0f766e;font-weight:700">'+esc(t('all'))+' ›</button></div>';
+    recent.forEach(function(x){ h+=txRow(x); });
+    h+='</div>';
+  }
+  return h;
+}
+
+function insightCard(i){
+  var inPlan=state.plan.some(function(p){ return p.id===i.id; });
+  var h='<div class="ins '+(i.tone||'')+'"><div class="it"><span class="ico">'+i.emoji+'</span><div style="flex:1">'+
+    '<div class="tt">'+esc(i.title)+'</div><div class="dd">'+esc(i.detail)+'</div>';
+  if(i.list&&i.list.length){
+    h+='<div style="margin-top:7px">';
+    i.list.forEach(function(r){
+      h+='<div style="display:flex;justify-content:space-between;font-size:12px;padding:2px 0;color:#334155">'+
+        '<span>'+esc(r.label)+'</span><span style="font-weight:800">'+esc(num(Math.round(r.monthly)))+' / '+(LANG==='ar'?'شهر':'mo')+'</span></div>';
+    });
+    h+='</div>';
+  }
+  h+='</div></div>';
+  if(i.m>0||i.noPlan){
+    h+='<div class="foot">'+
+      (i.m>0?'<span class="save-tag">'+esc(t('plan_monthly'))+': +'+esc(num(Math.round(i.m)))+' '+esc(state.cur)+'</span>':'<span></span>')+
+      (i.noPlan?'<button class="mini" data-act="new-income">'+esc(t('add_income'))+'</button>'
+        :'<button class="mini'+(inPlan?' ghost':'')+'" data-act="plan-add" data-id="'+esc(i.id)+'" data-title="'+esc(i.title)+'" data-m="'+Math.round(i.m)+'"'+(inPlan?' disabled':'')+'>'+(inPlan?esc(t('in_plan')):esc(t('add_plan')))+'</button>')+
+    '</div>';
+  }
+  return h+'</div>';
+}
+
+function txRow(x){
+  var isInc=x.kind==='income';
+  var c=isInc?inc(x.cat):cat(x.cat);
+  var nm=isInc?cname(c):(x.note?x.note:cname(c));
+  var sub=isInc?cname(c):cname(c)+(x.method?' · '+(x.method==='card'?t('card'):t('cash')):'');
+  return '<div class="tx" data-act="edit-tx" data-id="'+esc(x.id)+'">'+
+    '<div class="em">'+c.emoji+'</div>'+
+    '<div class="mid"><div class="nm">'+esc(nm)+'</div><div class="sub">'+esc(sub)+'</div></div>'+
+    '<div class="amt'+(isInc?' in':'')+'">'+(isInc?'+':'−')+esc(num(x.amt))+'</div>'+
+    '<button class="del" data-act="del-tx" data-id="'+esc(x.id)+'" title="'+esc(t('del'))+'">✕</button>'+
+  '</div>';
+}
+
+function viewTx(){
+  var f=state.filter;
+  var h='<div class="card tight">'+
+    '<div style="display:flex;gap:8px;align-items:center">'+
+      '<input class="inp" id="fq" placeholder="'+esc(t('search'))+'" value="'+esc(f.q)+'" data-act="filter-q" style="flex:1">'+
+      '<button class="mini" data-act="new-tx" style="padding:11px 15px;font-size:15px">＋</button>'+
+    '</div>'+
+    '<div class="row2" style="margin-top:8px">'+
+      '<select class="inp" data-act="filter-kind">'+
+        '<option value="all"'+(f.kind==='all'?' selected':'')+'>'+esc(t('all'))+'</option>'+
+        '<option value="expense"'+(f.kind==='expense'?' selected':'')+'>'+esc(t('expense'))+'</option>'+
+        '<option value="income"'+(f.kind==='income'?' selected':'')+'>'+esc(t('income_t'))+'</option>'+
+      '</select>'+
+      '<select class="inp" data-act="filter-cat">'+
+        '<option value="all"'+(f.cat==='all'?' selected':'')+'>'+esc(t('all_cats'))+'</option>'+
+        CATS.map(function(c){ return '<option value="'+c.id+'"'+(f.cat===c.id?' selected':'')+'>'+c.emoji+' '+esc(cname(c))+'</option>'; }).join('')+
+        INCS.map(function(c){ return '<option value="'+c.id+'"'+(f.cat===c.id?' selected':'')+'>'+c.emoji+' '+esc(cname(c))+'</option>'; }).join('')+
+      '</select>'+
+    '</div>'+
+  '</div>'+
+  '<div id="txlist">'+txListHtml()+'</div>';
+  return h;
+}
+
+function txListHtml(){
+  var ym=state.month, f=state.filter;
+  var list=state.tx.filter(function(x){ return x.d.slice(0,7)===ym; });
+  if(f.kind!=='all') list=list.filter(function(x){ return x.kind===f.kind; });
+  if(f.cat!=='all') list=list.filter(function(x){ return x.cat===f.cat; });
+  if(f.q){
+    var q=f.q.toLowerCase();
+    list=list.filter(function(x){ return ((x.note||'')+' '+catName(x.cat)).toLowerCase().indexOf(q)>=0; });
+  }
+  list.sort(function(a,b){ return a.d<b.d?1:(a.d>b.d?-1:0); });
+  var tot=sum(list.filter(function(x){ return x.kind==='expense'; }),function(x){ return x.amt; });
+  var incTot=sum(list.filter(function(x){ return x.kind==='income'; }),function(x){ return x.amt; });
+  var h='<div class="card tight" style="padding:11px 16px">'+
+    '<div class="bar-row"><span>'+esc(t('month_total'))+': <b style="color:#0f1f2b">'+esc(num(tot))+' '+esc(state.cur)+'</b></span>'+
+      '<span>'+(incTot>0?('+'+esc(num(incTot))+' '+esc(state.cur)):'')+'</span></div>'+
+    '<div class="note">'+esc(list.length+(LANG==='ar'?' حركة':' entries'))+'</div>'+
+  '</div>';
+  if(!list.length){ return h+'<div class="card"><div class="empty">'+esc(t('no_results'))+'</div></div>'; }
+  h+='<div class="card">';
+  var last='';
+  list.forEach(function(x){
+    if(x.d!==last){ last=x.d; h+='<div class="daysep"><span>'+esc(dateLabel(x.d))+'</span></div>'; }
+    h+=txRow(x);
+  });
+  h+='</div>';
+  return h;
+}
+
+function viewBudget(){
+  var ym=state.month, bc=byCat(ym), bt=budgetTotal(), inc=expectedIncome();
+  var h='<div class="card">'+
+    '<div class="card-h"><h3>'+esc(t('budget_title'))+'</h3><span class="hint">'+esc(monthLabel(ym))+'</span></div>'+
+    '<div class="row2">'+
+      '<div class="field" style="margin:0"><label class="f">'+esc(t('monthly_income'))+'</label>'+
+        '<input class="inp" type="number" inputmode="decimal" min="0" step="100" value="'+(state.income||'')+'" data-act="set-income" placeholder="0"></div>'+
+      '<div class="field" style="margin:0"><label class="f">'+esc(t('target_pct'))+'</label>'+
+        '<input class="inp" type="number" inputmode="numeric" min="0" max="90" step="5" value="'+(state.targetPct||'')+'" data-act="set-target" placeholder="20"></div>'+
+    '</div>'+
+    '<div class="bar-row" style="margin-top:12px"><span>'+esc(t('budget_total'))+': <b style="color:#0f1f2b">'+esc(num(bt))+' '+esc(state.cur)+'</b></span>'+
+      (inc>0?'<span>'+esc(num(inc-bt))+' '+esc(t('unallocated'))+'</span>':'')+'</div>'+
+    '<div class="note" style="margin-top:6px">'+esc(t('budget_hint'))+'</div>'+
+    '<button class="mini ghost" data-act="suggest-budget" style="margin-top:10px">✨ '+esc(t('suggest'))+'</button>'+
+  '</div>';
+
+  if(inc>0){
+    h+='<div class="card tight"><div class="card-h" style="margin-bottom:8px"><h3>'+esc(t('rule_title'))+'</h3></div>'+
+      '<div class="note">'+esc(t('rule_body'))+'</div>'+
+      '<div class="stats" style="margin:10px 0 0">'+
+        '<div class="stat"><div class="k">'+esc(t('needs'))+' 50%</div><div class="v sm">'+esc(num(inc*0.5))+'</div></div>'+
+        '<div class="stat"><div class="k">'+esc(t('wants'))+' 30%</div><div class="v sm">'+esc(num(inc*0.3))+'</div></div>'+
+        '<div class="stat"><div class="k">'+esc(t('saving'))+' 20%</div><div class="v sm good">'+esc(num(inc*0.2))+'</div></div>'+
+      '</div></div>';
+  }
+
+  h+='<div class="card"><div class="card-h"><h3>'+esc(t('cat'))+'</h3><span class="hint">'+esc(num(bt))+' '+esc(state.cur)+'</span></div>';
+  CATS.forEach(function(c){
+    var b=catBudget(c.id), s=bc[c.id]||0, p=b>0?s/b*100:0;
+    var cls=p>100?'bad':(p>80?'warn':'');
+    var tail=b>0
+      ? (p>100 ? esc(num(Math.round(s-b)))+' '+(LANG==='ar'?'زيادة':'over')
+               : esc(num(Math.round(Math.max(0,b-s))))+' '+(LANG==='ar'?'فاضل':'left'))
+      : (LANG==='ar'?'حدد سقف':'set a cap');
+    h+='<div style="padding:11px 0;border-bottom:1px solid #f1f5f9">'+
+      '<div style="display:flex;align-items:center;gap:8px">'+
+        '<span style="font-size:16px">'+c.emoji+'</span>'+
+        '<span style="flex:1;font-size:13.5px;font-weight:700">'+esc(cname(c))+'</span>'+
+        '<span style="font-size:13px;color:#0f1f2b;font-weight:800">'+esc(num(s))+'</span>'+
+        '<input class="inp" type="number" inputmode="decimal" min="0" step="50" value="'+(b||'')+'" data-act="set-budget" data-cat="'+c.id+'" placeholder="'+(LANG==='ar'?'السقف':'cap')+'" style="width:98px;padding:7px 8px;font-size:13px;text-align:center;font-weight:700">'+
+      '</div>'+
+      (b>0?'<div class="bar-row" style="font-size:11px;margin-top:7px"><span'+(p>100?' style="color:#b91c1c;font-weight:800"':'')+'>'+tail+'</span><span>'+esc(pct(p))+'</span></div>'+
+        '<div class="bar" style="margin:4px 0 0"><i class="'+cls+'" style="width:'+clamp(p,0,100)+'%"></i></div>':'')+
+    '</div>';
+  });
+  h+='</div>';
+  return h;
+}
+
+function viewSave(){
+  var ym=state.month, bc=byCat(ym), exp=spentIn(ym), ins=insights();
+  var planM=sum(state.plan.filter(function(p){ return !p.done; }),function(p){ return p.m; });
+  var h='';
+
+  h+='<div class="card">'+
+    '<div class="card-h"><h3>🎯 '+esc(t('plan_title'))+'</h3></div>';
+  if(!state.plan.length){
+    h+='<div class="empty">'+esc(t('plan_empty'))+'</div>';
+  } else {
+    state.plan.forEach(function(p){
+      h+='<div class="tx" style="align-items:flex-start">'+
+        '<button class="em" data-act="plan-toggle" data-id="'+esc(p.id)+'" style="background:'+(p.done?'#dcfce7':'#f1f5f9')+';font-size:15px">'+(p.done?'✓':'')+'</button>'+
+        '<div class="mid"><div class="nm" style="white-space:normal;'+(p.done?'text-decoration:line-through;color:#94a3b8':'')+'">'+esc(p.title)+'</div>'+
+          '<div class="sub">'+esc(t('plan_monthly'))+': '+esc(num(Math.round(p.m)))+' '+esc(state.cur)+'</div></div>'+
+        '<button class="del" data-act="plan-del" data-id="'+esc(p.id)+'">✕</button>'+
+      '</div>';
+    });
+    h+='<div style="display:flex;gap:10px;margin-top:12px">'+
+      '<div class="stat" style="flex:1"><div class="k">'+esc(t('plan_monthly'))+'</div><div class="v good">'+esc(num(Math.round(planM)))+' '+esc(state.cur)+'</div></div>'+
+      '<div class="stat" style="flex:1"><div class="k">'+esc(t('plan_annual'))+'</div><div class="v good">'+esc(num(Math.round(planM*12)))+' '+esc(state.cur)+'</div></div>'+
+    '</div>';
+  }
+  h+='</div>';
+
+  var allIns=insights();
+  if(allIns.length){
+    h+='<div class="card"><div class="card-h"><h3>💡 '+esc(t('insights'))+'</h3><span class="hint">'+esc(monthLabel(ym))+'</span></div>';
+    allIns.forEach(function(i){ h+=insightCard(i); });
+    h+='</div>';
+  }
+
+  var rec=detectRecurring();
+  h+='<div class="card"><div class="card-h"><h3>📱 '+esc(t('subs_title'))+'</h3></div>';
+  if(!rec.length){ h+='<div class="note">'+esc(t('subs_empty'))+'</div>'; }
+  else{
+    h+='<div class="note" style="margin-bottom:8px">'+esc(t('subs_note'))+'</div>';
+    rec.forEach(function(r){
+      h+='<div class="tx"><div class="em">'+cat(r.cat).emoji+'</div>'+
+        '<div class="mid"><div class="nm">'+esc(r.label)+'</div><div class="sub">'+esc(cname(cat(r.cat)))+' · '+r.months+'×</div></div>'+
+        '<div class="amt">'+esc(num(Math.round(r.monthly)))+'<span style="font-weight:600;font-size:10px;color:#64748b">/'+(LANG==='ar'?'شهر':'mo')+'</span>'+
+        '<div style="font-size:10px;font-weight:600;color:#64748b;text-align:end">'+esc(num(Math.round(r.annual)))+'/'+(LANG==='ar'?'سنة':'yr')+'</div></div>'+
+      '</div>';
+    });
+    var rt=sum(rec,function(r){ return r.monthly; });
+    h+='<div class="bar-row" style="margin-top:10px"><span>'+esc(t('plan_monthly'))+'</span><b>'+esc(num(Math.round(rt)))+' '+esc(state.cur)+'</b></div>';
+    h+='<div class="bar-row"><span>'+esc(t('plan_annual'))+'</span><b style="color:#b91c1c">'+esc(num(Math.round(rt*12)))+' '+esc(state.cur)+'</b></div>';
+  }
+  h+='</div>';
+
+  var topCats=Object.keys(bc).filter(function(k){ return bc[k]>0; })
+    .sort(function(a,b){ return bc[b]-bc[a]; }).slice(0,5);
+  if(topCats.length){
+    h+='<div class="card" id="whatif"><div class="card-h"><h3>✂️ '+esc(t('whatif_title'))+'</h3></div>'+
+      '<div style="display:flex;align-items:center;gap:10px;margin-bottom:10px">'+
+        '<span style="font-size:12.5px;font-weight:700;color:#334155">'+esc(t('whatif_cut'))+'</span>'+
+        '<input type="range" min="5" max="50" step="5" value="'+(state.whatif||10)+'" id="wif" data-act="whatif" style="flex:1;accent-color:#0d9488">'+
+        '<b id="wifv" style="font-size:14px;color:#0f766e;min-width:42px;text-align:center">'+(state.whatif||10)+'%</b>'+
+      '</div>'+
+      '<table class="tbl"><thead><tr><th>'+esc(t('cat'))+'</th><th>'+esc(t('m_now'))+'</th><th>'+esc(t('plan_annual'))+'</th></tr></thead><tbody id="wift">'+whatIfRows(topCats,bc,state.whatif||10)+'</tbody></table>'+
+      '<div class="bar-row" style="margin-top:10px;padding-top:9px;border-top:1px solid var(--line)"><span>'+esc(t('plan_annual'))+'</span><b id="wiftot" style="color:#15803d;font-size:14px">'+esc(num(Math.round(whatIfTotal(topCats,bc,state.whatif||10))))+' '+esc(state.cur)+'</b></div>'+
+    '</div>';
+  }
+
+  h+=goalCard();
+
+  h+='<div class="card tight"><div class="card-h" style="margin-bottom:8px"><h3>💡 '+(LANG==='ar'?'قواعد بتفرق':'Rules that work')+'</h3></div>';
+  ['tip1','tip2','tip3','tip4'].forEach(function(k){
+    h+='<div style="display:flex;gap:8px;font-size:12.5px;color:#334155;padding:5px 0;line-height:1.6"><span style="color:#0d9488;font-weight:800">•</span><span>'+esc(t(k))+'</span></div>';
+  });
+  h+='</div>';
+  return h;
+}
+function whatIfRows(ids,bc,p){
+  var h='';
+  ids.forEach(function(id){
+    var v=bc[id]||0, cut=v*p/100;
+    h+='<tr><td>'+cat(id).emoji+' '+esc(catName(id))+'</td><td>'+esc(num(Math.round(v)))+'</td>'+
+      '<td style="color:#15803d">'+esc(num(Math.round(cut*12)))+'</td></tr>';
+  });
+  return h;
+}
+function whatIfTotal(ids,bc,p){
+  return sum(ids,function(id){ return (bc[id]||0)*p/100*12; });
+}
+
+function goalCard(){
+  var g=state.goal;
+  if(!g){
+    return '<div class="card"><div class="card-h"><h3>🏦 '+esc(t('goal_title'))+'</h3></div>'+
+      '<div class="note" style="margin-bottom:10px">'+esc(t('goal_none'))+'</div>'+
+      '<button class="btn row" data-act="goal-edit">＋ '+esc(t('goal_new'))+'</button></div>';
+  }
+  var p=g.target>0?clamp(g.saved/g.target*100,0,100):0;
+  var left=Math.max(0,g.target-g.saved);
+  var h='<div class="card"><div class="card-h"><h3>🏦 '+esc(g.name||t('goal_title'))+'</h3>'+
+    '<button class="hint" data-act="goal-edit" style="color:#0f766e;font-weight:700">'+esc(t('goal_edit'))+'</button></div>';
+  h+='<div class="bar-row"><span>'+esc(num(g.saved))+' / '+esc(num(g.target))+' '+esc(state.cur)+'</span><span>'+esc(pct(p))+'</span></div>'+
+    '<div class="bar"><i class="'+(p>=100?'':'')+'" style="width:'+p+'%"></i></div>';
+  if(left<=0){
+    h+='<div class="ins good" style="margin-top:10px"><div class="it"><span class="ico">🎉</span><div class="tt">'+esc(t('goal_done'))+'</div></div></div>';
+  } else {
+    h+='<div class="note" style="margin-top:8px">'+esc(t('goal_left'))+': <b>'+esc(num(left))+' '+esc(state.cur)+'</b>';
+    if(g.deadline){
+      var m=monthsBetween(curMonth(), g.deadline.slice(0,7));
+      if(m>0) h+=' · '+esc(t('goal_need'))+' <b>'+esc(num(Math.ceil(left/m)))+'</b> '+esc(t('goal_per_month'));
+    }
+    h+='</div>';
+    h+='<button class="mini" data-act="goal-add" style="margin-top:10px">＋ '+esc(t('goal_add'))+'</button>';
+  }
+  return h+'</div>';
+}
+function monthsBetween(a,b){
+  var pa=a.split('-'), pb=b.split('-');
+  return (pb[0]-pa[0])*12+(pb[1]-pa[1]);
+}
+
+function viewReport(){
+  var ym=state.month, bc=byCat(ym), exp=spentIn(ym);
+  var partial=(ym===curMonth()), maxDay=partial?new Date().getDate():0;
+  var bp=byCatUntil(shiftMonth(ym,-1),maxDay), expPrev=spentUntil(shiftMonth(ym,-1),maxDay);
+  var months=[];
+  for(var i=5;i>=0;i--){
+    var m=shiftMonth(curMonth(),-i);
+    months.push({label:shortMonth(m), value:spentIn(m), cur:m===curMonth()});
+  }
+  var h='<div class="card"><div class="card-h"><h3>📊 '+esc(t('six'))+'</h3></div>'+hbars(months)+'</div>';
+  var ids=Object.keys(bc).filter(function(k){ return bc[k]>0; }).sort(function(a,b){ return bc[b]-bc[a]; });
+  h+='<div class="card"><div class="card-h"><h3>'+esc(t('by_cat'))+'</h3><span class="hint">'+esc(monthLabel(ym))+'</span></div>'+
+    (partial?'<div class="note" style="margin-bottom:8px">'+(LANG==='ar'?'مقارنة بأول '+maxDay+' يوم من الشهر اللي فات (الشهر لسه مخلصش)':'Compared with the first '+maxDay+' days of last month (month not finished)')+'</div>':'');
+  if(!ids.length){ h+='<div class="empty">'+esc(t('no_tx'))+'</div>'; }
+  else{
+    h+='<table class="tbl"><thead><tr><th>'+esc(t('cat'))+'</th><th>'+esc(t('m_now'))+'</th><th>'+esc(t('m_prev'))+'</th><th>'+esc(t('change'))+'</th></tr></thead><tbody>';
+    ids.forEach(function(id){
+      var a=bc[id], b=bp[id]||0;
+      var ch=b>0?((a-b)/b*100):null;
+      h+='<tr><td>'+cat(id).emoji+' '+esc(catName(id))+'</td><td>'+esc(num(a))+'</td><td>'+esc(b?num(b):'—')+'</td>'+
+        '<td>'+(ch===null?'<span class="pill">'+(LANG==='ar'?'جديد':'new')+'</span>':
+          (Math.round(ch)===0?'<span style="color:#94a3b8">—</span>':
+          '<span class="'+(ch>0?'up':'down')+'">'+(ch>0?'▲':'▼')+' '+esc(num(Math.abs(Math.round(ch))))+'%</span>'))+'</td></tr>';
+    });
+    h+='<tr><td><b>'+(LANG==='ar'?'الإجمالي':'Total')+'</b></td><td><b>'+esc(num(exp))+'</b></td><td><b>'+esc(num(expPrev))+'</b></td><td></td></tr>';
+    h+='</tbody></table>';
+  }
+  h+='</div>';
+
+  h+='<div class="card no-print"><div class="card-h"><h3>⬇️ '+(LANG==='ar'?'حفظ ونقل البيانات':'Save & move data')+'</h3></div>'+
+    '<div class="note" style="margin-bottom:10px">'+esc(t('backup_hint'))+'</div>'+
+    '<div class="grid2">'+
+      '<button class="btn ghost" data-act="export-csv">📄 '+esc(t('export_csv'))+'</button>'+
+      '<button class="btn ghost" data-act="export-json">💾 '+esc(t('export_json'))+'</button>'+
+      '<button class="btn ghost" data-act="import-json">📥 '+esc(t('import_json'))+'</button>'+
+      '<button class="btn ghost" data-act="print">🖨️ '+esc(t('print'))+'</button>'+
+    '</div>'+
+    '<div class="note" style="margin-top:10px">'+esc(tf('stats',{n:state.tx.length}))+
+      (state.lastBackup?' · '+(LANG==='ar'?'آخر نسخة: ':'Last backup: ')+esc(state.lastBackup):'')+'</div>'+
+  '</div>';
+
+  h+='<details class="help no-print"><summary>'+esc(t('help_title'))+'</summary><ol>'+
+    helpItems().map(function(x){ return '<li>'+esc(x)+'</li>'; }).join('')+'</ol></details>';
+
+  h+='<div class="card no-print"><button class="btn danger" data-act="clear-all">'+esc(t('clear_all'))+'</button></div>';
+  return h;
+}
+function helpItems(){
+  if(LANG==='ar') return [
+    'افتح الملف بالدبل كليك على أي متصفح (كروم أو إيدج). مفيش تنزيل ولا اشتراك.',
+    'اضغط «أضف مصروف» وسجّل كل حاجة بتصرفها. ٥ ثواني لكل حركة.',
+    'من «الميزانية» اكتب دخلك الشهري وحدد سقف لكل فئة. هتلاقي «مسموح لك في اليوم» على الشاشة الرئيسية.',
+    'من «التوفير» هتلاقي اقتراحات محسوبة من أرقامك انت، وتقدر تضيفها لخطة وتشوف هتوفر كام في السنة.',
+    'البيانات بتتحفظ في المتصفح اللي فتحت منه الملف. نزّل نسخة احتياطية كل أسبوع من «التقارير».',
+    'لو عايز تفتحه على الموبايل: ابعت الملف لنفسك على واتساب، نزّله، وافتحه من تطبيق الملفات بالمتصفح.'
+  ];
+  return [
+    'Double-click the file to open it in any browser (Chrome or Edge). No install, no subscription.',
+    'Tap "Add expense" and log everything you spend. Five seconds per entry.',
+    'In "Budget", enter your monthly income and set a cap per category. The daily allowance shows on the home screen.',
+    'In "Savings" you get suggestions computed from your own numbers, and you can add them to a plan to see the yearly total.',
+    'Data is saved in the browser you opened the file with. Download a backup weekly from "Reports".',
+    'To use it on your phone: send the file to yourself on WhatsApp, download it, and open it from the Files app in a browser.'
+  ];
+}
+
+/* ==================== 8. MODALS ==================== */
+var draft=null;
+function overlay(html){
+  document.getElementById('sheet').innerHTML=html;
+  document.getElementById('overlay').classList.add('on');
+}
+function closeModal(){ document.getElementById('overlay').classList.remove('on'); document.getElementById('sheet').innerHTML=''; draft=null; }
+function toast(msg){
+  var el=document.getElementById('toast');
+  el.textContent=msg; el.classList.add('on');
+  clearTimeout(el._t); el._t=setTimeout(function(){ el.classList.remove('on'); },2200);
+}
+
+function openTx(id){
+  var x=id?state.tx.filter(function(a){ return a.id===id; })[0]:null;
+  draft=x?{id:x.id,kind:x.kind,amt:x.amt,cat:x.cat,d:x.d,note:x.note||'',method:x.method||'cash'}
+         :{id:'',kind:'expense',amt:'',cat:'food',d:todayStr(),note:'',method:'cash'};
+  drawTx();
+}
+function drawTx(){
+  var isInc=draft.kind==='income';
+  var opts=(isInc?INCS:CATS).map(function(c){
+    return '<option value="'+c.id+'"'+(draft.cat===c.id?' selected':'')+'>'+c.emoji+' '+esc(cname(c))+'</option>';
+  }).join('');
+  overlay(
+    '<h3><span>'+(draft.id?esc(t('edit')):esc(isInc?t('add_income'):t('add_expense')))+'</span>'+
+    '<button class="x" data-act="close">✕</button></h3>'+
+    '<form data-form="tx">'+
+    '<div class="seg" style="margin-bottom:12px">'+
+      '<button type="button" class="'+(isInc?'':'on exp')+'" data-act="tx-kind" data-k="expense">'+esc(t('expense'))+'</button>'+
+      '<button type="button" class="'+(isInc?'on inc':'')+'" data-act="tx-kind" data-k="income">'+esc(t('income_t'))+'</button>'+
+    '</div>'+
+    '<div class="field"><label class="f">'+esc(t('amount'))+'</label>'+
+      '<input class="inp" id="ta" name="amt" type="number" inputmode="decimal" step="0.01" min="0" value="'+(draft.amt||'')+'" placeholder="0" style="font-size:22px;font-weight:800;text-align:center;padding:14px" autofocus></div>'+
+    '<div class="row2">'+
+      '<div class="field"><label class="f">'+esc(t('cat'))+'</label><select class="inp" name="cat">'+opts+'</select></div>'+
+      '<div class="field"><label class="f">'+esc(t('date'))+'</label><input class="inp" name="d" type="date" value="'+esc(draft.d)+'"></div>'+
+    '</div>'+
+    '<div class="field"><label class="f">'+esc(t('note'))+'</label><input class="inp" name="note" type="text" maxlength="60" value="'+esc(draft.note)+'" placeholder="'+(LANG==='ar'?'مثال: غدا، بنزين، فاتورة':'e.g. lunch, fuel, bill')+'"></div>'+
+    (!isInc?'<div class="field"><label class="f">'+esc(t('method'))+'</label><div class="seg">'+
+      '<button type="button" class="'+(draft.method==='cash'?'on':'')+'" data-act="tx-method" data-m="cash">💵 '+esc(t('cash'))+'</button>'+
+      '<button type="button" class="'+(draft.method==='card'?'on':'')+'" data-act="tx-method" data-m="card">💳 '+esc(t('card'))+'</button>'+
+    '</div></div>':'')+
+    '<button class="btn" type="submit">'+esc(t('save_btn'))+'</button>'+
+    (draft.id?'<button class="btn ghost" type="button" data-act="del-tx" data-id="'+esc(draft.id)+'" style="margin-top:8px">'+esc(t('del'))+'</button>':'')+
+    '</form>'
+  );
+  setTimeout(function(){ var el=document.getElementById('ta'); if(el&&!draft.id) el.focus(); },60);
+}
+
+function openSettings(){
+  overlay(
+    '<h3><span>'+esc(t('settings'))+'</span><button class="x" data-act="close">✕</button></h3>'+
+    '<div class="field"><label class="f">'+esc(t('monthly_income'))+'</label>'+
+      '<input class="inp" type="number" min="0" step="100" value="'+(state.income||'')+'" data-act="set-income" placeholder="0"></div>'+
+    '<div class="row2">'+
+      '<div class="field"><label class="f">'+esc(t('target_pct'))+'</label>'+
+        '<input class="inp" type="number" min="0" max="90" step="5" value="'+(state.targetPct||'')+'" data-act="set-target" placeholder="20"></div>'+
+      '<div class="field"><label class="f">'+esc(t('currency'))+'</label>'+
+        '<input class="inp" type="text" maxlength="6" value="'+esc(state.cur)+'" data-act="set-cur"></div>'+
+    '</div>'+
+    '<div class="field"><label class="f">'+esc(t('language'))+'</label><div class="seg">'+
+      '<button class="'+(LANG==='ar'?'on':'')+'" data-act="set-lang" data-l="ar">العربية</button>'+
+      '<button class="'+(LANG==='en'?'on':'')+'" data-act="set-lang" data-l="en">English</button>'+
+    '</div></div>'+
+    (memOnly?'<div class="banner" style="margin:4px 0 12px">⚠️ '+esc(LANG==='ar'?'المتصفح مش بيسمح بالحفظ التلقائي. نزّل نسخة احتياطية بعد كل استخدام.':'Auto-save is blocked here. Download a backup after each use.')+'</div>':'')+
+    '<button class="btn" data-act="close">'+esc(t('save_btn'))+'</button>'+
+    '<div class="note" style="margin-top:10px;text-align:center">'+esc(t('nav_hint'))+'</div>'
+  );
+}
+
+function openGoal(){
+  var g=state.goal||{name:'',target:'',saved:'',deadline:''};
+  overlay(
+    '<h3><span>'+esc(t('goal_title'))+'</span><button class="x" data-act="close">✕</button></h3>'+
+    '<form data-form="goal">'+
+    '<div class="field"><label class="f">'+esc(t('goal_name'))+'</label>'+
+      '<input class="inp" name="name" type="text" maxlength="40" value="'+esc(g.name)+'" placeholder="'+(LANG==='ar'?'مثال: طوارئ، موبايل جديد':'e.g. emergency fund')+'"></div>'+
+    '<div class="row2">'+
+      '<div class="field"><label class="f">'+esc(t('goal_target'))+'</label><input class="inp" name="target" type="number" min="0" step="100" value="'+(g.target||'')+'" placeholder="0"></div>'+
+      '<div class="field"><label class="f">'+esc(t('goal_saved'))+'</label><input class="inp" name="saved" type="number" min="0" step="100" value="'+(g.saved||'')+'" placeholder="0"></div>'+
+    '</div>'+
+    '<div class="field"><label class="f">'+esc(t('goal_deadline'))+'</label><input class="inp" name="deadline" type="date" value="'+esc(g.deadline||'')+'"></div>'+
+    '<button class="btn" type="submit">'+esc(t('save_btn'))+'</button>'+
+    '</form>'
+  );
+}
+
+function openGoalAdd(){
+  overlay(
+    '<h3><span>'+esc(t('goal_add'))+'</span><button class="x" data-act="close">✕</button></h3>'+
+    '<form data-form="goaladd">'+
+    '<div class="field"><label class="f">'+esc(t('amount'))+'</label>'+
+      '<input class="inp" name="amt" type="number" min="0" step="50" placeholder="0" style="font-size:22px;font-weight:800;text-align:center;padding:14px"></div>'+
+    '<button class="btn" type="submit">'+esc(t('save_btn'))+'</button>'+
+    '</form>'
+  );
+  setTimeout(function(){ var el=document.querySelector('#sheet input[name=amt]'); if(el) el.focus(); },60);
+}
+
+/* ==================== 8b. INSTALL (PWA) ==================== */
+var deferredPrompt=null;
+window.addEventListener('beforeinstallprompt',function(e){
+  e.preventDefault(); deferredPrompt=e;
+  try{ render(); }catch(err){}
+});
+window.addEventListener('appinstalled',function(){
+  deferredPrompt=null;
+  try{ toast(t('installed')); render(); }catch(err){}
+});
+function openInstallHelp(){
+  overlay(
+    '<h3><span>'+esc(t('install'))+'</span><button class="x" data-act="close">✕</button></h3>'+
+    '<div class="note" style="font-size:13px;line-height:1.9">'+esc(t('install_hint'))+'</div>'+
+    '<div style="margin-top:12px;background:#f8fafc;border:1px solid var(--line);border-radius:12px;padding:11px 13px">'+
+      '<div style="font-size:12.5px;font-weight:700;color:#0f766e;margin-bottom:6px">Android</div>'+
+      '<div class="note" style="font-size:12.5px">'+esc(t('install_android'))+'</div>'+
+      '<div style="font-size:12.5px;font-weight:700;color:#0f766e;margin:10px 0 6px">iPhone</div>'+
+      '<div class="note" style="font-size:12.5px">'+esc(t('install_ios'))+'</div>'+
+      '<div style="font-size:12.5px;font-weight:700;color:#0f766e;margin:10px 0 6px">PC</div>'+
+      '<div class="note" style="font-size:12.5px">'+esc(t('install_desktop'))+'</div>'+
+    '</div>'+
+    '<button class="btn" data-act="close" style="margin-top:14px">'+(LANG==='ar'?'تم':'Close')+'</button>'
+  );
+}
+function doInstall(){
+  if(!deferredPrompt){ openInstallHelp(); return; }
+  var pr=deferredPrompt;
+  deferredPrompt=null;
+  pr.prompt();
+  pr.userChoice.then(function(){ try{ render(); }catch(err){} });
+}
+
+/* ==================== 9. ACTIONS ==================== */
+document.addEventListener('click',function(ev){
+  var el=ev.target.closest('[data-act]');
+  if(!el) return;
+  var act=el.getAttribute('data-act');
+  if(act==='tab'){ state.tab=el.getAttribute('data-tab'); save(); render(); return; }
+  if(act==='prev'){ state.month=shiftMonth(state.month,-1); save(); render(); return; }
+  if(act==='next'){ if(state.month<shiftMonth(curMonth(),6)){ state.month=shiftMonth(state.month,1); save(); render(); } return; }
+  if(act==='lang'){ state.lang=(LANG==='ar'?'en':'ar'); save(); render(); return; }
+  if(act==='settings'){ openSettings(); return; }
+  if(act==='install'){ doInstall(); return; }
+  if(act==='close'){ closeModal(); return; }
+  if(act==='new-tx'){ openTx(''); return; }
+  if(act==='new-income'){ openTx(''); draft.kind='income'; draft.cat='salary'; drawTx(); return; }
+  if(act==='edit-tx'){ openTx(el.getAttribute('data-id')); return; }
+  if(act==='tx-kind'){ draft.kind=el.getAttribute('data-k'); draft.cat=(draft.kind==='income'?'salary':'food'); drawTx(); return; }
+  if(act==='tx-method'){ draft.method=el.getAttribute('data-m'); drawTx(); return; }
+  if(act==='del-tx'){
+    var did=el.getAttribute('data-id');
+    if(!confirm(t('confirm_del'))) return;
+    state.tx=state.tx.filter(function(x){ return x.id!==did; });
+    save(); closeModal(); render(); toast(t('del_ok')); return;
+  }
+  if(act==='plan-add'){
+    var pid=el.getAttribute('data-id');
+    if(state.plan.some(function(p){ return p.id===pid; })) return;
+    state.plan.push({id:pid,title:el.getAttribute('data-title'),m:+el.getAttribute('data-m')||0,done:false});
+    save(); render(); toast(t('saved_ok')); return;
+  }
+  if(act==='plan-toggle'){
+    var tid=el.getAttribute('data-id');
+    state.plan.forEach(function(p){ if(p.id===tid) p.done=!p.done; });
+    save(); render(); return;
+  }
+  if(act==='plan-del'){
+    var rid=el.getAttribute('data-id');
+    state.plan=state.plan.filter(function(p){ return p.id!==rid; });
+    save(); render(); return;
+  }
+  if(act==='suggest-budget'){
+    var m1=byCat(shiftMonth(state.month,-1)), m2=byCat(shiftMonth(state.month,-2)), m3=byCat(shiftMonth(state.month,-3));
+    var any=false;
+    CATS.forEach(function(c){
+      var avg=((m1[c.id]||0)+(m2[c.id]||0)+(m3[c.id]||0))/3;
+      if(avg>0){ state.budgets[c.id]=Math.round(avg/50)*50; any=true; }
+    });
+    save(); render();
+    toast(any?(LANG==='ar'?'الميزانية اتحطت من متوسط ٣ شهور — عدّلها زي ما تحب':'Budget set from your 3-month average — adjust as you like')
+            :(LANG==='ar'?'محتاج بيانات ٣ شهور الأول':'Need three months of data first'));
+    return;
+  }
+  if(act==='goal-edit'){ openGoal(); return; }
+  if(act==='goal-add'){ openGoalAdd(); return; }
+  if(act==='demo'){ loadDemo(); save(); render(); toast(LANG==='ar'?'بيانات تجريبية جاهزة':'Sample data loaded'); return; }
+  if(act==='clear-demo'){
+    state.tx=state.tx.filter(function(x){ return !x.demo; });
+    state.plan=state.plan.filter(function(p){ return p.id.indexOf('demo')<0; });
+    save(); render(); toast(t('cleared')); return;
+  }
+  if(act==='export-csv'){ exportCSV(); return; }
+  if(act==='export-json'){ exportJSON(); return; }
+  if(act==='import-json'){ document.getElementById('fileimp').click(); return; }
+  if(act==='print'){ window.print(); return; }
+  if(act==='clear-all'){
+    if(!confirm(LANG==='ar'?'ده هيمسح كل حاجة نهائي. متأكد؟':'This deletes everything. Sure?')) return;
+    var lang=state.lang; state=fresh(); state.lang=lang; save(); render(); toast(t('cleared')); return;
+  }
+});
+
+document.addEventListener('submit',function(ev){
+  var f=ev.target.getAttribute('data-form');
+  if(!f) return;
+  ev.preventDefault();
+  var fd=new FormData(ev.target);
+  if(f==='tx'){
+    var amt=parseFloat(fd.get('amt'));
+    if(!(amt>0)){ toast(t('err_amount')); return; }
+    var obj={id:draft.id||uid(),d:fd.get('d')||todayStr(),amt:amt,cat:fd.get('cat'),
+      note:(fd.get('note')||'').trim(),kind:draft.kind,method:draft.method};
+    if(draft.id){
+      state.tx=state.tx.map(function(x){ return x.id===obj.id?obj:x; });
+    } else {
+      state.tx.push(obj);
+      if(obj.d.slice(0,7)!==state.month) state.month=obj.d.slice(0,7);
+    }
+    save(); closeModal(); render(); toast(t('saved_ok')); return;
+  }
+  if(f==='goal'){
+    state.goal={name:(fd.get('name')||'').trim()||(LANG==='ar'?'هدفي':'My goal'),
+      target:parseFloat(fd.get('target'))||0, saved:parseFloat(fd.get('saved'))||0,
+      deadline:fd.get('deadline')||''};
+    save(); closeModal(); render(); toast(t('saved_ok')); return;
+  }
+  if(f==='goaladd'){
+    var a=parseFloat(fd.get('amt'))||0;
+    if(a>0&&state.goal){ state.goal.saved=(+state.goal.saved||0)+a; save(); closeModal(); render(); toast(t('saved_ok')); }
+    return;
+  }
+});
+
+document.addEventListener('input',function(ev){
+  var el=ev.target, act=el.getAttribute('data-act');
+  if(act==='whatif'){
+    state.whatif=+el.value;
+    var bc=byCat(state.month);
+    var ids=Object.keys(bc).filter(function(k){ return bc[k]>0; }).sort(function(a,b){ return bc[b]-bc[a]; }).slice(0,5);
+    var v=document.getElementById('wifv'); if(v) v.textContent=el.value+'%';
+    var tb=document.getElementById('wift'); if(tb) tb.innerHTML=whatIfRows(ids,bc,+el.value);
+    var tt=document.getElementById('wiftot'); if(tt) tt.textContent=num(Math.round(whatIfTotal(ids,bc,+el.value)))+' '+state.cur;
+    return;
+  }
+  if(act==='filter-q'){
+    state.filter.q=el.value;
+    var tl=document.getElementById('txlist');
+    if(tl) tl.innerHTML=txListHtml();
+    return;
+  }
+});
+
+document.addEventListener('change',function(ev){
+  var el=ev.target, act=el.getAttribute('data-act');
+  if(!act) return;
+  if(act==='set-income'){ state.income=parseFloat(el.value)||0; save(); render(); return; }
+  if(act==='set-target'){ state.targetPct=clamp(parseFloat(el.value)||0,0,90); save(); render(); return; }
+  if(act==='set-cur'){ state.cur=el.value||'ج.م'; save(); render(); return; }
+  if(act==='set-budget'){ state.budgets[el.getAttribute('data-cat')]=parseFloat(el.value)||0; save(); render(); return; }
+  if(act==='filter-kind'){ state.filter.kind=el.value; save(); render(); return; }
+  if(act==='filter-cat'){ state.filter.cat=el.value; save(); render(); return; }
+  if(act==='set-lang'){ state.lang=el.getAttribute('data-l'); save(); closeModal(); render(); return; }
+});
+document.addEventListener('click',function(ev){
+  var el=ev.target.closest('[data-act="set-lang"]');
+  if(el){ state.lang=el.getAttribute('data-l'); save(); closeModal(); render(); }
+});
+
+/* ==================== 10. DEMO DATA ==================== */
+function hasDemo(){ return state.tx.some(function(x){ return x.demo; }); }
+function loadDemo(){
+  var demo=[];
+  function P(d,amt,c,note,kind,method){
+    demo.push({id:uid(),d:d,amt:amt,cat:c,note:note||'',kind:kind||'expense',method:method||'cash',demo:true});
+  }
+  var today=new Date();
+  for(var back=2;back>=0;back--){
+    var m=shiftMonth(curMonth(),-back), dim=daysIn(m);
+    var maxDay=(back===0)?today.getDate():dim;
+    function D(day){ return m+'-'+pad(day); }
+    if(maxDay>=1){ P(D(1),18000,'salary','الراتب','income'); P(D(1),4500,'rent','إيجار الشقة'); }
+    if(maxDay>=3){ P(D(3),165,'subs','Netflix'); P(D(3),79,'subs','Spotify'); }
+    if(maxDay>=5){ P(D(5),420,'bills','فاتورة الكهربا'); P(D(5),300,'bills','النت'); }
+    if(maxDay>=6){ P(D(6),150,'bills','الموبايل'); }
+    if(maxDay>=8){ P(D(8),3000,'freelance','شغل حر','income'); }
+    if(maxDay>=10){ P(D(10),79,'subs','YouTube Premium'); }
+    if(maxDay>=15){ P(D(15),60,'subs','iCloud'); }
+    var gd=[4,11,18,25], gv=[880,640,920,760];
+    for(var i=0;i<gd.length;i++) if(gd[i]<=maxDay) P(D(gd[i]),gv[i],'grocery','سوبر ماركت');
+    var fd=[2,5,7,9,12,14,16,19,21,23,26,28], fv=[185,240,95,320,150,110,265,130,205,85,190,145];
+    for(var j=0;j<fd.length;j++) if(fd[j]<=maxDay) P(D(fd[j]),fv[j],'food','طلبات أكل');
+    var td=[2,3,4,6,8,10,11,13,15,17,20,22,24,27], tv=[40,60,35,50,45,30,70,40,55,35,60,45,50,40];
+    for(var k=0;k<td.length;k++) if(td[k]<=maxDay) P(D(td[k]),tv[k],'transport','مواصلات');
+    if(maxDay>=9) P(D(9),650,'shopping','هدوم');
+    if(maxDay>=13) P(D(13),380,'fun','خروجة');
+    if(maxDay>=16) P(D(16),240,'health','دوا');
+    if(maxDay>=20) P(D(20),500,'family','مساعدة أهل');
+    var f=back===0?1.15:(back===1?0.88:1.0);
+    var varCats={food:1,grocery:1,transport:1,shopping:1,fun:1,health:1,family:1};
+    for(var z=0;z<demo.length;z++){
+      var it=demo[z];
+      if(it.d.slice(0,7)===m && varCats[it.cat]) it.amt=Math.max(5,Math.round(it.amt*f/5)*5);
+    }
+  }
+  state.tx=demo;
+  state.income=18000; state.targetPct=20;
+  state.budgets={food:2200,grocery:2600,transport:900,bills:1000,rent:4500,health:400,edu:300,shopping:700,fun:500,subs:400,family:600,other:300};
+  state.plan=[]; state.goal={name:'صندوق طوارئ',target:30000,saved:6500,deadline:''};
+  state.tab='dash'; state.month=curMonth();
+}
+
+/* ==================== 11. EXPORT / IMPORT ==================== */
+function download(name,text,mime){
+  try{
+    var blob=new Blob([text],{type:mime||'text/plain;charset=utf-8'});
+    var url=URL.createObjectURL(blob);
+    var a=document.createElement('a');
+    a.href=url; a.download=name; document.body.appendChild(a); a.click();
+    setTimeout(function(){ URL.revokeObjectURL(url); a.remove(); },1500);
+    return true;
+  }catch(e){ toast('Download blocked'); return false; }
+}
+function stamp(){ var d=new Date(); return d.getFullYear()+pad(d.getMonth()+1)+pad(d.getDate()); }
+function exportCSV(){
+  var rows=[['date','type','category','note','amount','currency','method']];
+  state.tx.slice().sort(function(a,b){ return a.d<b.d?-1:(a.d>b.d?1:0); }).forEach(function(x){
+    rows.push([x.d,x.kind,(x.kind==='income'?inc(x.cat).en:cat(x.cat).en),x.note||'',x.amt,state.cur,x.method||'']);
+  });
+  var csv='\ufeff'+rows.map(function(r){
+    return r.map(function(c){ var s=String(c==null?'':c); return /[",\n]/.test(s)?('"'+s.replace(/"/g,'""')+'"'):s; }).join(',');
+  }).join('\r\n');
+  download('masareef-'+stamp()+'.csv',csv,'text/csv;charset=utf-8');
+  state.lastBackup=todayStr(); save();
+  toast(LANG==='ar'?'CSV اتنزل':'CSV downloaded');
+}
+function exportJSON(){
+  download('masareef-backup-'+stamp()+'.json',JSON.stringify(state,null,1),'application/json');
+  state.lastBackup=todayStr(); save();
+  toast(LANG==='ar'?'نسخة احتياطية اتنزلت':'Backup downloaded');
+}
+function importFile(file){
+  var fr=new FileReader();
+  fr.onload=function(){
+    try{
+      var o=JSON.parse(fr.result);
+      if(!o||!Array.isArray(o.tx)) throw new Error('bad');
+      o.lang=o.lang||state.lang;
+      state=fix(o); save(); render();
+      toast(t('imported'));
+    }catch(e){ toast(t('import_bad')); }
+  };
+  fr.readAsText(file);
+}
+
+/* ==================== 12. SELF TEST ==================== */
+function selfTest(){
+  var out=[];
+  function chk(name,fn){
+    try{ var r=fn(); out.push({n:name, ok:r===true||r===undefined, info:String(r)}); }
+    catch(e){ out.push({n:name, ok:false, info:e.message}); }
+  }
+  chk('i18n ar→en',function(){ var m=[]; for(var k in I18N.ar) if(!(k in I18N.en)) m.push(k); return m.length?('missing '+m.join(',')):true; });
+  chk('i18n en→ar',function(){ var m=[]; for(var k in I18N.en) if(!(k in I18N.ar)) m.push(k); return m.length?('missing '+m.join(',')):true; });
+  chk('fresh totals',function(){ var s=fresh(); return s.tx.length===0 && s.income===0; });
+  chk('arc path',function(){ var d=arcPath(50,50,40,25,0,1.2); return d.indexOf('NaN')<0 && d[0]==='M'; });
+  chk('money fmt',function(){ return money(1234.5).indexOf('1,234')>=0 || money(1234.5).indexOf('١')>=0; });
+  chk('month shift',function(){ return shiftMonth('2026-01',-1)==='2025-12' && shiftMonth('2026-12',1)==='2027-01'; });
+  chk('days in feb',function(){ return daysIn('2026-02')===28 && daysIn('2028-02')===29; });
+  chk('demo loads',function(){
+    var keep=JSON.stringify(state);
+    loadDemo();
+    var s=spentIn(curMonth());
+    state=JSON.parse(keep);
+    return s>0;
+  });
+  chk('insights fire',function(){
+    var keep=JSON.stringify(state);
+    loadDemo(); var n=insights().length; state=JSON.parse(keep);
+    return n>=4 ? true : 'only '+n;
+  });
+  chk('recurring found',function(){
+    var keep=JSON.stringify(state);
+    loadDemo(); var n=detectRecurring().length; state=JSON.parse(keep);
+    return n>=2 ? true : 'only '+n;
+  });
+  chk('render all tabs',function(){
+    var keep=JSON.stringify(state);
+    loadDemo();
+    var bad=[];
+    ['dash','tx','budget','save','report'].forEach(function(tb){
+      state.tab=tb;
+      try{
+        render();
+        var h=document.getElementById('app').innerHTML;
+        if(h.indexOf('NaN')>=0) bad.push(tb+':NaN');
+        if(h.indexOf('undefined')>=0) bad.push(tb+':undefined');
+        if(h.length<200) bad.push(tb+':short');
+      }catch(e){ bad.push(tb+':'+e.message); }
+    });
+    state=JSON.parse(keep); render();
+    return bad.length?bad.join(' | '):true;
+  });
+  chk('render empty state',function(){
+    var keep=JSON.stringify(state);
+    state=fresh();
+    var bad=[];
+    ['dash','tx','budget','save','report'].forEach(function(tb){
+      state.tab=tb;
+      try{ render(); if(document.getElementById('app').innerHTML.indexOf('NaN')>=0) bad.push(tb); }
+      catch(e){ bad.push(tb+':'+e.message); }
+    });
+    state=JSON.parse(keep); render();
+    return bad.length?bad.join(','):true;
+  });
+  chk('storage roundtrip',function(){
+    var s=fresh(); s.tx.push({id:'a',d:todayStr(),amt:50,cat:'food',kind:'expense'});
+    localStorage.setItem('__t',JSON.stringify(s));
+    var b=JSON.parse(localStorage.getItem('__t'));
+    localStorage.removeItem('__t');
+    return b.tx.length===1 && b.tx[0].amt===50;
+  });
+  chk('csv rows',function(){
+    var keep=JSON.stringify(state); loadDemo();
+    var n=state.tx.length; state=JSON.parse(keep);
+    return n>30 ? true : 'only '+n;
+  });
+  var pass=out.filter(function(o){ return o.ok; }).length;
+  var html='<pre style="background:#0f172a;color:#e2e8f0;padding:16px;border-radius:12px;font-size:12px;line-height:1.7;white-space:pre-wrap;direction:ltr;text-align:left">'+
+    'SELFTEST '+pass+'/'+out.length+' passed\n\n'+
+    out.map(function(o){ return (o.ok?'PASS ':'FAIL ')+o.n+(o.info&&o.info!=='true'?('  → '+o.info):''); }).join('\n')+
+    '</pre>';
+  document.getElementById('app').innerHTML=html;
+  document.title='SELFTEST '+pass+'/'+out.length;
+}
+
+/* ==================== 13. INIT ==================== */
+state=load();
+var fi=document.createElement('input');
+fi.type='file'; fi.id='fileimp'; fi.accept='.json,application/json'; fi.style.display='none';
+fi.addEventListener('change',function(){ if(fi.files&&fi.files[0]) importFile(fi.files[0]); fi.value=''; });
+document.body.appendChild(fi);
+
+var qs=location.search||'';
+if(/demo=1/.test(qs) && !state.tx.length){ loadDemo(); save(); }
+var tm=qs.match(/tab=(\w+)/);
+if(tm && ['dash','tx','budget','save','report'].indexOf(tm[1])>=0){ state.tab=tm[1]; }
+if(/selftest/.test(location.search+location.hash)){ selfTest(); }
+else{ render(); }
+
+if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
+  window.addEventListener('load',function(){
+    navigator.serviceWorker.register('sw.js').then(function(){},function(){});
+  });
+}
+
+window.addEventListener('beforeunload',function(){ save(); });
+})();
+</script>
+</body>
+</html>
