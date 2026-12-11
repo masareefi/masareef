@@ -1197,6 +1197,7 @@ function openGoalAdd(){
 var deferredPrompt=null;
 window.addEventListener('beforeinstallprompt',function(e){
   e.preventDefault(); deferredPrompt=e;
+  try{ document.documentElement.setAttribute('data-installable','1'); }catch(err){}
   try{ render(); }catch(err){}
 });
 window.addEventListener('appinstalled',function(){
