@@ -1,5 +1,5 @@
 /* Masareef service worker - offline app shell */
-var CACHE = 'masareef-v2';
+var CACHE = 'masareef-v3';
 var CORE = [
   './',
   './index.html',
