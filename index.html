@@ -94,8 +94,8 @@ svg.sprite{position:absolute;width:0;height:0;overflow:hidden}
 .row .e{width:40px;height:40px;border-radius:13px;display:grid;place-items:center;flex:0 0 auto}
 .row .e .ic{width:20px;height:20px}
 .row .mid{flex:1;min-width:0}
-.row .t1{font-size:15.5px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.row .t2{font-size:12.5px;color:var(--muted);font-weight:600;margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.row .t1{display:block;font-size:15.5px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.row .t2{display:block;font-size:12.5px;color:var(--muted);font-weight:600;margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .row .amt{font-size:16px;font-weight:800;white-space:nowrap;font-variant-numeric:tabular-nums}
 .row .amt.pos{color:var(--good)}
 .dayh{font-size:12px;font-weight:800;color:#667085;background:#f8fafc;padding:8px 14px;border-top:1px solid #eef1f4;border-bottom:1px solid #eef1f4}
@@ -853,7 +853,7 @@ function loadDemo(){
     var fd=[2,5,7,9,12,14,16,19,21,23,26,28], fv=[185,240,95,320,150,110,265,130,205,85,190,145];
     for(var j=0;j<fd.length;j++) if(fd[j]<=maxDay) P(m+'-'+pad(fd[j]),Math.round(fv[j]*f/5)*5,'food','طلبات أكل');
     var td=[2,3,6,8,11,13,15,17,20,22,24,27], tv=[40,60,35,50,45,30,70,40,55,35,60,45];
-    for(var k=0;k<td.length;k++) if(td[k]<=maxDay) P(m+'-'+pad(td[k]),tv[k],'transport','مواصلات');
+    for(var k=0;k<td.length;k++) if(td[k]<=maxDay) P(m+'-'+pad(td[k]),tv[k],'transport','');
     if(maxDay>=9) P(m+'-09',Math.round(650*f/5)*5,'personal','هدوم');
     if(maxDay>=13) P(m+'-13',380,'personal','خروجة');
     if(maxDay>=16) P(m+'-16',240,'omar','دوا ولبس عمر');
