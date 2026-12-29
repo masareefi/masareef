@@ -1,5 +1,5 @@
 /* Masareef service worker - offline app shell */
-var CACHE = 'masareef-v5';
+var CACHE = 'masareef-v6';
 var CORE = [
   './',
   './index.html',
@@ -59,4 +59,5 @@ self.addEventListener('fetch', function (e) {
     })
   );
 });
+
 

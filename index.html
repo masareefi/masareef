@@ -88,9 +88,14 @@ svg.sprite{position:absolute;width:0;height:0;overflow:hidden}
 /* list */
 .list{background:var(--card);border:1px solid var(--line);border-radius:20px;box-shadow:var(--sh);overflow:hidden}
 .list>.dayh:first-child{border-top:0}
-.row{display:flex;align-items:center;gap:12px;padding:12px 14px;width:100%;text-align:start}
+.row{display:flex;align-items:center;gap:4px;width:100%}
 .row+.row{border-top:1px solid #f2f4f7}
-.row:active{background:#fafbfc}
+.rowmain{display:flex;align-items:center;gap:12px;flex:1;min-width:0;text-align:start;padding:12px 14px;background:none}
+.rowmain:active{background:#fafbfc}
+.rowdel{flex:0 0 auto;width:40px;height:40px;border-radius:13px;display:grid;place-items:center;
+  margin-inline-end:10px;background:#f8fafc;border:1px solid #eef1f4;color:#98a2b3}
+.rowdel .ic{width:18px;height:18px}
+.rowdel:active{background:var(--bad-tint);border-color:#fecdca;color:var(--bad)}
 .row .e{width:40px;height:40px;border-radius:13px;display:grid;place-items:center;flex:0 0 auto}
 .row .e .ic{width:20px;height:20px}
 .row .mid{flex:1;min-width:0}
@@ -163,6 +168,8 @@ svg.sprite{position:absolute;width:0;height:0;overflow:hidden}
   margin-top:10px;box-shadow:0 10px 20px -14px rgba(15,118,110,.9)}
 .cta:active{transform:scale(.99)}
 .cta.ghost{background:#eef1f4;color:#475467;box-shadow:none}
+.cta.danger{background:var(--bad);color:#fff;box-shadow:0 10px 20px -14px rgba(217,45,32,.9)}
+.delhint{font-size:13.5px;font-weight:700;color:var(--muted);padding:14px 4px 0;text-align:center;line-height:1.5}
 .cta:disabled{opacity:.45}
 .chips{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;padding:2px 0 10px}
 .chips.two{grid-template-columns:1fr 1fr}
@@ -315,7 +322,8 @@ var T2={ar:{addInc:'ضيف دخل',whereGo:'بتصرف فين؟',tabRep:'الت�
   newCat:'فئة جديدة',editCat:'تعديل الفئة',catNm:'اسم الفئة',catNmEn:'الاسم بالإنجليزي (اختياري)',
   iconL:'الأيقونة',colorL:'اللون',needCatNm:'اكتب اسم الفئة',catAdded:'الفئة اتضافت',
   delCat:'حذف الفئة',delCatQ:'هتشيل الفئة دي من الشبكة. الحركات القديمة هتفضل زي ما هي. متأكد؟',
-  catDel:'الفئة اتشالت',yourCats:'فئاتك',catPh:'مثال: قسط النت'},
+  catDel:'الفئة اتشالت',yourCats:'فئاتك',catPh:'مثال: قسط النت',
+  activity:'الحركات',delTx:'حذف الحركة',delTxQ:'هتتشال من السجل نهائيًا. تقدر ترجّعها بـ«تراجع» بعد الحذف.'},
  en:{addInc:'Add income',whereGo:'Where does it go?',tabRep:'Reports',tabTx:'Activity',tabHome:'Home',
   monthIncome:'Income this month',breakdown:'Where your money went',newExp:'New expense',newInc:'New income',
   changeCat:'Category',noCat:'Pick a category',leftToday:'{x} a day left',leftDays2:'{n} days left',
@@ -326,7 +334,8 @@ var T2={ar:{addInc:'ضيف دخل',whereGo:'بتصرف فين؟',tabRep:'الت�
   newCat:'New category',editCat:'Edit category',catNm:'Category name',catNmEn:'English name (optional)',
   iconL:'Icon',colorL:'Color',needCatNm:'Enter a category name',catAdded:'Category added',
   delCat:'Delete category',delCatQ:'This removes the category from your grid. Old entries stay as they are. Sure?',
-  catDel:'Category deleted',yourCats:'Your categories',catPh:'e.g. Internet'}};
+  catDel:'Category deleted',yourCats:'Your categories',catPh:'e.g. Internet',
+  activity:'Activity',delTx:'Delete entry',delTxQ:'This removes it from the log. You can tap Undo right after.'}};
 for(var _l in T2){ if(!T[_l]) T[_l]={}; for(var _k in T2[_l]) T[_l][_k]=T2[_l][_k]; }
 
 function t(k){ var d=T[L]||T.ar; return d[k]||T.ar[k]||k; }
@@ -617,28 +626,54 @@ function viewHome(){
     '<button class="ctile newcat" data-act="newcat"><span class="e">'+ic('plus')+'</span>'+
       '<span class="cl">'+esc(t('newCat'))+'</span></button></div>';
 
-  /* recent */
-  var recent=txOf(ym).sort(function(a,b){ return a.d<b.d?1:(a.d>b.d?-1:0); }).slice(0,4);
-  h+='<div class="sh"><h2>'+esc(t('recent'))+'</h2><button data-act="tab" data-tab="tx">'+esc(t('allTx'))+' ›</button></div>';
-  if(recent.length){
-    h+='<div class="list">'+recent.map(rowHtml).join('')+'</div>';
+  /* all transactions of the month */
+  var allx=txOf(ym).sort(function(a,b){ return a.d<b.d?1:(a.d>b.d?-1:0); });
+  h+='<div class="sh"><h2>'+esc(t('activity'))+(allx.length?' · '+allx.length+' '+esc(t('entries')):'')+'</h2></div>';
+  if(allx.length){
+    h+='<div class="list">'+allx.map(function(x){ return rowHtml(x); }).join('')+'</div>';
   } else {
     h+='<div class="empty">'+esc(t('noTxYet'))+'</div>';
   }
   return h+'</div>';
 }
 
-function rowHtml(x,noDate){
+function rowInner(x,noDate){
   var isInc=x.kind==='income';
   var c=isInc?inc(x.cat):cat(x.cat);
   var label=isInc?(x.note||incName(x.cat)):cname(c);
   var sub=(x.note||(isInc?incName(x.cat):''));
   if(!noDate) sub=(sub?sub+' · ':'')+dayLabel(x.d);
-  return '<button class="row" data-act="edit" data-id="'+esc(x.id)+'">'+
-    '<span class="e" style="background:'+c.c+'14;color:'+c.c+'">'+ic(c.ic)+'</span>'+
+  return '<span class="e" style="background:'+c.c+'14;color:'+c.c+'">'+ic(c.ic)+'</span>'+
     '<span class="mid"><span class="t1">'+esc(label)+'</span>'+
       ((sub)?'<span class="t2">'+esc(sub)+'</span>':'')+'</span>'+
-    '<span class="amt'+(isInc?' pos':'')+'">'+(isInc?'+':'')+esc(num(x.amt))+'</span></button>';
+    '<span class="amt'+(isInc?' pos':'')+'">'+(isInc?'+':'')+esc(num(x.amt))+'</span>';
+}
+function rowHtml(x,noDate){
+  return '<div class="row">'+
+    '<button class="rowmain" data-act="edit" data-id="'+esc(x.id)+'">'+rowInner(x,noDate)+'</button>'+
+    '<button class="rowdel" data-act="delrow" data-id="'+esc(x.id)+'" aria-label="'+esc(t('delTx'))+'">'+ic('del')+'</button>'+
+  '</div>';
+}
+function txPreview(x){ return '<div class="row"><span class="rowmain">'+rowInner(x,1)+'</span></div>'; }
+function txById(id){
+  for(var i=0;i<state.tx.length;i++) if(state.tx[i].id===id) return state.tx[i];
+  return null;
+}
+function openDelTx(id){
+  var x=txById(id); if(!x) return;
+  var h='<div class="sh-head"><div class="ttl"><button class="xbtn" data-act="close" aria-label="close">'+ic('x')+'</button>'+
+      '<h2>'+esc(t('delTx'))+'</h2></div></div>'+
+    '<div class="catbox"><div class="list">'+txPreview(x)+'</div>'+
+      '<div class="delhint">'+esc(t('delTxQ'))+'</div></div>'+
+    '<button class="cta danger" data-act="delyes" data-id="'+esc(x.id)+'">'+esc(t('del'))+'</button>'+
+    '<button class="cta ghost" style="height:46px;margin-top:8px" data-act="close">'+esc(t('cancel'))+'</button>';
+  openSheet(h);
+}
+function delTx(id){
+  var x=txById(id); if(!x) return;
+  state.tx=state.tx.filter(function(a){ return a.id!==id; });
+  lastAdded=null; undoDel=[x];
+  save(); closeSheet(); render(); toast(t('deleted'),true);
 }
 
 function viewTx(){
@@ -726,7 +761,7 @@ function toast(msg,undo){
   clearTimeout(el._t); el._t=setTimeout(function(){ el.classList.remove('on'); },undo?4200:1500);
 }
 
-var d=null, editMode=false, showNote=false, lastAdded=null;
+var d=null, editMode=false, showNote=false, lastAdded=null, undoDel=null;
 function openAdd(id){
   editMode=!!id;
   var x=id?state.tx.filter(function(a){ return a.id===id; })[0]:null;
@@ -794,6 +829,7 @@ function commit(){
     save(); closeSheet(); render(); toast(t('saved')); return;
   }
   var tx={id:uid(),d:d.date,amt:amt,cat:d.cat,note:d.note,kind:kind};
+  undoDel=null;
   state.tx.push(tx);
   state.month=tx.d.slice(0,7);
   save(); closeSheet(); render();
@@ -999,6 +1035,8 @@ document.addEventListener('click',function(ev){
   if(a==='delcat'){ readCatInputs(); delCat(); return; }
   if(a==='addinc'){ openAddInc(el.getAttribute('data-id')); return; }
   if(a==='edit'){ openAdd(el.getAttribute('data-id')); return; }
+  if(a==='delrow'){ openDelTx(el.getAttribute('data-id')); return; }
+  if(a==='delyes'){ delTx(el.getAttribute('data-id')); return; }
   if(a==='close'){ closeSheet(); return; }
   if(a==='settings'){ openSettings(); return; }
   if(a==='prev'){ state.month=monthFloor(shiftMonth(state.month,-1)); save(); render(); return; }
@@ -1030,10 +1068,15 @@ document.addEventListener('click',function(ev){
   if(a==='save'){ commit(); return; }
   if(a==='del'){
     if(!confirm(t('del')+'؟')) return;
+    var dx=txById(d.id); lastAdded=null; if(dx) undoDel=[dx];
     state.tx=state.tx.filter(function(x){ return x.id!==d.id; });
-    save(); closeSheet(); render(); toast(t('deleted')); return;
+    save(); closeSheet(); render(); toast(t('deleted'),true); return;
   }
-  if(a==='undo'){ if(lastAdded){ state.tx=state.tx.filter(function(x){ return x.id!==lastAdded; }); lastAdded=null; save(); render(); } document.getElementById('toast').classList.remove('on'); return; }
+  if(a==='undo'){
+    if(lastAdded){ state.tx=state.tx.filter(function(x){ return x.id!==lastAdded; }); lastAdded=null; }
+    if(undoDel){ state.tx=state.tx.concat(undoDel); undoDel=null; }
+    save(); render(); document.getElementById('toast').classList.remove('on'); return;
+  }
   if(a==='plan-add'){
     var pid=el.getAttribute('data-id');
     var item=insights().filter(function(i){ return i.id===pid; })[0];
@@ -1102,4 +1145,5 @@ if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
 </script>
 </body>
 </html>
+
 
