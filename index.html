@@ -214,6 +214,7 @@ svg.sprite{position:absolute;width:0;height:0;overflow:hidden}
   border-radius:14px;padding:9px 2px;font-size:10.5px;font-weight:800;color:#98a2b3}
 .catpick button .e{width:30px;height:30px;border-radius:10px;background:#f2f4f7;display:grid;place-items:center;color:#98a2b3}
 .catpick button .e .ic{width:17px;height:17px}
+.catpick button .cn{display:block;max-width:100%;text-align:center;line-height:1.15;overflow-wrap:anywhere}
 .catpick button.on{border-color:var(--accent);color:var(--accent)}
 .catpick button.on .e{background:var(--tint);color:var(--accent)}
 
@@ -878,7 +879,7 @@ function openSettings(){
   var cats=allCats().map(function(c){
     var on=state.hiddenCats.indexOf(c.id)<0;
     return '<button class="'+(on?'on':'')+'" data-act="togglecat" data-id="'+c.id+'">'+
-      '<span class="e">'+ic(c.ic)+'</span>'+esc(cname(c))+'</button>';
+      '<span class="e">'+ic(c.ic)+'</span><span class="cn">'+esc(cname(c))+'</span></button>';
   }).join('');
   var h='<div class="sh-head"><div class="ttl"><button class="xbtn" data-act="close">'+ic('x')+'</button>'+
     '<h2>'+esc(t('settings'))+'</h2></div></div>'+
