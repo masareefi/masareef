@@ -195,6 +195,24 @@ svg.sprite{position:absolute;width:0;height:0;overflow:hidden}
 .catpick button.on{border-color:var(--accent);color:var(--accent)}
 .catpick button.on .e{background:var(--tint);color:var(--accent)}
 
+/* category editor */
+.catbox{overflow:auto;flex:1;padding:4px 0 8px;-webkit-overflow-scrolling:touch}
+.catbox .lbl{font-size:13px;font-weight:800;color:#475467;margin:16px 0 8px}
+.catprev{display:flex;align-items:center;gap:12px;justify-content:center;margin:8px 0 16px}
+.catprev .e{width:56px;height:56px;border-radius:18px;display:grid;place-items:center;flex:0 0 auto}
+.catprev .e .ic{width:28px;height:28px}
+.catprev .n{font-size:19px;font-weight:800;max-width:62%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.icogrid{display:grid;grid-template-columns:repeat(6,1fr);gap:7px}
+.icobtn{aspect-ratio:1;border-radius:13px;background:#fff;border:1.5px solid var(--line);display:grid;place-items:center;color:#475467}
+.icobtn .ic{width:19px;height:19px}
+.icobtn.on{border-color:var(--accent);background:var(--tint);color:var(--accent)}
+.swatches{display:grid;grid-template-columns:repeat(8,1fr);gap:9px}
+.sw{aspect-ratio:1;border-radius:99px;border:0;box-shadow:inset 0 0 0 0 #fff}
+.sw.on{box-shadow:inset 0 0 0 3px #fff,0 0 0 2.5px #101828}
+.ctile.newcat{border-style:dashed;border-color:#d0d5dd;background:#fbfcfd}
+.ctile.newcat .e{background:#eef1f4;color:#475467}
+.ctile.newcat .cl{color:var(--accent)}
+
 /* toast */
 .toast{position:fixed;left:50%;bottom:calc(80px + env(safe-area-inset-bottom));transform:translateX(-50%) translateY(12px);
   background:#101828;color:#fff;padding:12px 16px;border-radius:14px;font-size:14px;font-weight:800;opacity:0;
@@ -228,6 +246,7 @@ var SVG='<svg class="sprite" aria-hidden="true">'+
 '<symbol id="i-basket" viewBox="0 0 24 24"><path d="M5 11h14l-1.5 9.5h-11L5 11Z"/><path d="m8 11 4-7 4 7"/><path d="M9.5 15v2.5"/><path d="M14.5 15v2.5"/></symbol>'+
 '<symbol id="i-car" viewBox="0 0 24 24"><path d="M4 16v-4.5L6 6h12l2 5.5V16"/><path d="M4 16h16"/><path d="M7 16v2.5"/><path d="M17 16v2.5"/><path d="M6.5 12h11"/></symbol>'+
 '<symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 2 4 14h6l-1 8 9-12h-6l1-8Z"/></symbol>'+
+'<symbol id="i-wifi" viewBox="0 0 24 24"><path d="M2.5 8.8a15 15 0 0 1 19 0"/><path d="M6 12.6a10 10 0 0 1 12 0"/><path d="M9.4 16.3a5 5 0 0 1 5.2 0"/><path d="M12 19.8h.01"/></symbol>'+
 '<symbol id="i-home" viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M9.5 21v-6h5v6"/></symbol>'+
 '<symbol id="i-health" viewBox="0 0 24 24"><path d="M12 20.5s-7.5-4.6-7.5-9.8A4.4 4.4 0 0 1 12 7.4a4.4 4.4 0 0 1 7.5 3.3c0 5.2-7.5 9.8-7.5 9.8Z"/></symbol>'+
 '<symbol id="i-book" viewBox="0 0 24 24"><path d="M4 4h6a2 2 0 0 1 2 2v14a2 2 0 0 0-2-2H4V4Z"/><path d="M20 4h-6a2 2 0 0 0-2 2v14a2 2 0 0 1 2-2h6V4Z"/></symbol>'+
@@ -292,14 +311,22 @@ var T2={ar:{addInc:'ضيف دخل',whereGo:'بتصرف فين؟',tabRep:'الت�
   usedPct:'صرفت {p}% من ميزانية الشهر',noBudget:'لسه محددش ميزانية',setNow:'حددها دلوقتي',
   savedMonth:'وفّرت الشهر ده',incomeBtn:'دخل',allTx:'كل الحركات',noTxYet:'مفيش حركات الشهر ده',
   backupNow:'نسخة احتياطية',restoreNow:'استرجاع نسخة',installNow:'تثبيت التطبيق على الموبايل',
-  ideas:'اقتراحات توفير',reportTot:'إجمالي',over:'زيادة',save:'حفظ',add:'سجل مصروف',done:'تم'},
+  ideas:'اقتراحات توفير',reportTot:'إجمالي',over:'زيادة',save:'حفظ',add:'سجل مصروف',done:'تم',
+  newCat:'فئة جديدة',editCat:'تعديل الفئة',catNm:'اسم الفئة',catNmEn:'الاسم بالإنجليزي (اختياري)',
+  iconL:'الأيقونة',colorL:'اللون',needCatNm:'اكتب اسم الفئة',catAdded:'الفئة اتضافت',
+  delCat:'حذف الفئة',delCatQ:'هتشيل الفئة دي من الشبكة. الحركات القديمة هتفضل زي ما هي. متأكد؟',
+  catDel:'الفئة اتشالت',yourCats:'فئاتك',catPh:'مثال: قسط النت'},
  en:{addInc:'Add income',whereGo:'Where does it go?',tabRep:'Reports',tabTx:'Activity',tabHome:'Home',
   monthIncome:'Income this month',breakdown:'Where your money went',newExp:'New expense',newInc:'New income',
   changeCat:'Category',noCat:'Pick a category',leftToday:'{x} a day left',leftDays2:'{n} days left',
   usedPct:'{p}% of your budget used',noBudget:'No budget set yet',setNow:'Set it now',
   savedMonth:'Saved this month',incomeBtn:'Income',allTx:'All activity',noTxYet:'Nothing this month yet',
   backupNow:'Backup',restoreNow:'Restore',installNow:'Install on your phone',
-  ideas:'Saving ideas',reportTot:'Total',over:'Over',save:'Save',add:'Add expense',done:'Done'}};
+  ideas:'Saving ideas',reportTot:'Total',over:'Over',save:'Save',add:'Add expense',done:'Done',
+  newCat:'New category',editCat:'Edit category',catNm:'Category name',catNmEn:'English name (optional)',
+  iconL:'Icon',colorL:'Color',needCatNm:'Enter a category name',catAdded:'Category added',
+  delCat:'Delete category',delCatQ:'This removes the category from your grid. Old entries stay as they are. Sure?',
+  catDel:'Category deleted',yourCats:'Your categories',catPh:'e.g. Internet'}};
 for(var _l in T2){ if(!T[_l]) T[_l]={}; for(var _k in T2[_l]) T[_l][_k]=T2[_l][_k]; }
 
 function t(k){ var d=T[L]||T.ar; return d[k]||T.ar[k]||k; }
@@ -315,6 +342,7 @@ var CATS=[
  {id:'charity',ar:'صدقات',en:'Charity',ic:'gift',c:'#10b981'},
  {id:'october',ar:'قسط شقة أكتوبر',en:'October flat',ic:'building',c:'#0ea5e9'},
  {id:'utilities',ar:'مرافق',en:'Utilities',ic:'bolt',c:'#f59e0b'},
+ {id:'net',ar:'قسط النت',en:'Internet bill',ic:'wifi',c:'#6366f1'},
  {id:'omar',ar:'مصاريف عمر (ابني)',en:'Omar (my son)',ic:'smile',c:'#f43f5e'}
 ];
 var LEGACY={grocery:'food',bills:'utilities',subs:'utilities',health:'personal',edu:'personal',shopping:'personal',fun:'personal',family:'charity',other:'personal'};
@@ -329,9 +357,16 @@ function inc(id){
   return INCS[0];
 }
 function incName(id){ return cname(inc(id)); }
+function allCats(){ return CATS.concat((state&&state.customCats)||[]); }
 function cat(id){
   if(LEGACY[id]) id=LEGACY[id];
-  for(var i=0;i<CATS.length;i++) if(CATS[i].id===id) return CATS[i];
+  var i;
+  for(i=0;i<CATS.length;i++) if(CATS[i].id===id) return CATS[i];
+  var cc=(state&&state.customCats)||[];
+  for(i=0;i<cc.length;i++) if(cc[i].id===id) return cc[i];
+  var rc=(state&&state.retiredCats)||[];
+  for(i=0;i<rc.length;i++) if(rc[i].id===id) return rc[i];
+  if(id) return {id:id,ar:'فئة محذوفة',en:'Removed category',ic:'receipt',c:'#94a3b8'};
   return CATS[0];
 }
 function catName(id){ return cname(cat(id)); }
@@ -378,7 +413,7 @@ var KEY='masareef.v1';
 var state=null, memOnly=false;
 function fresh(){
   return {v:1, lang:'ar', cur:'ج.م', income:0, budgetTotal:0, targetPct:20, month:curMonth(),
-    tx:[], budgets:{}, plan:[], goal:null, lastBackup:null, tab:'home', hiddenCats:[], onboarded:false};
+    tx:[], budgets:{}, plan:[], goal:null, lastBackup:null, tab:'home', hiddenCats:[], customCats:[], retiredCats:[], onboarded:false};
 }
 function load(){
   try{ var raw=localStorage.getItem(KEY); if(raw){ var s=JSON.parse(raw); if(s&&s.tx) return fix(s); } }
@@ -399,6 +434,10 @@ function fix(s){
   if(s.tab==='save') s.tab='rep';
   if(['home','tx','rep'].indexOf(s.tab)<0) s.tab='home';
   if(!Array.isArray(s.hiddenCats)) s.hiddenCats=[];
+  if(!Array.isArray(s.customCats)) s.customCats=[];
+  if(!Array.isArray(s.retiredCats)) s.retiredCats=[];
+  s.customCats=s.customCats.filter(function(c){ return c&&c.id&&c.ar; });
+  s.retiredCats=s.retiredCats.filter(function(c){ return c&&c.id&&c.ar; });
   if(s.month<START) s.month=START;
   if(!s.onboarded && s.tx.length>0) s.onboarded=true;
   return s;
@@ -416,7 +455,7 @@ function byCat(ym){
 }
 function budget(){ return +state.budgetTotal||0; }
 function visibleCats(){
-  var v=CATS.filter(function(c){ return state.hiddenCats.indexOf(c.id)<0; });
+  var v=allCats().filter(function(c){ return state.hiddenCats.indexOf(c.id)<0; });
   return v.length?v:[cat('other')];
 }
 function planTotal(){ return sum(state.plan,function(p){ return +p.m||0; }); }
@@ -454,7 +493,7 @@ function insights(){
   var inc=incomeIn(ym)||state.income||0;
 
   if(!partial||maxDay>=5){
-    CATS.forEach(function(ct){
+    allCats().forEach(function(ct){
       var a=bc[ct.id]||0, b=bp[ct.id]||0;
       if(b<50||a<100) return;
       var d=a-b, pc=d/b*100;
@@ -472,7 +511,7 @@ function insights(){
   if(smalls.length>=6&&smTot>0) out.push({id:'small',ic:'bag',c:'#f59e0b',t1:(L==='ar'?'مصاريف صغيرة':'Small spends'),t2:smalls.length+(L==='ar'?' حركة · ':' · ')+moneyR(smTot),m:smTot*0.5});
 
   if(exp>0&&inc>0){
-    var w=0; CATS.forEach(function(ct){ if(['shopping','fun','other'].indexOf(ct.id)>=0) w+=bc[ct.id]||0; });
+    var w=0; allCats().forEach(function(ct){ if(['shopping','fun','other'].indexOf(ct.id)>=0) w+=bc[ct.id]||0; });
     var wp=w/exp*100;
     if(wp>35) out.push({id:'wants',ic:'bag',c:'#ec4899',t1:(L==='ar'?'كماليات كتير':'Lots of wants'),t2:Math.round(wp)+'% '+(L==='ar'?'من مصاريفك':'of spending'),m:w-0.3*exp});
   }
@@ -569,12 +608,14 @@ function viewHome(){
     }).join('')+'</div></div>';
 
   /* categories */
-  h+='<div class="sh"><h2>'+esc(t('add'))+'</h2><span style="font-size:12.5px;font-weight:700;color:var(--faint)">'+esc(L==='ar'?'دوس على الفئة':'tap a category')+'</span></div>'+
+  h+='<div class="sh"><h2>'+esc(t('add'))+'</h2><button data-act="newcat">+ '+esc(t('newCat'))+'</button></div>'+
     '<div class="cgrid">'+visibleCats().map(function(c){
       return '<button class="ctile" data-act="addcat" data-id="'+c.id+'">'+
         '<span class="e" style="background:'+c.c+'14;color:'+c.c+'">'+ic(c.ic)+'</span>'+
         '<span class="cl">'+esc(cname(c))+'</span></button>';
-    }).join('')+'</div>';
+    }).join('')+
+    '<button class="ctile newcat" data-act="newcat"><span class="e">'+ic('plus')+'</span>'+
+      '<span class="cl">'+esc(t('newCat'))+'</span></button></div>';
 
   /* recent */
   var recent=txOf(ym).sort(function(a,b){ return a.d<b.d?1:(a.d>b.d?-1:0); }).slice(0,4);
@@ -631,7 +672,7 @@ function viewRep(){
         esc(num(saved))+' <small>'+esc(cur())+'</small></div>'+
         '<div class="k" style="font-size:11.5px;font-weight:700;color:var(--muted);margin-top:2px">'+(inc>0?rate+'% '+esc(L==='ar'?'من الدخل':'of income'):'')+'</div></div>'+
     '</div>';
-  var rows=CATS.map(function(c){ return {c:c,v:bc[c.id]||0}; }).filter(function(r){ return r.v>0; })
+  var rows=allCats().map(function(c){ return {c:c,v:bc[c.id]||0}; }).filter(function(r){ return r.v>0; })
     .sort(function(a,b){ return b.v-a.v; });
   h+='<div class="sh"><h2>'+esc(t('breakdown'))+'</h2></div>';
   if(rows.length){
@@ -693,6 +734,9 @@ function openAdd(id){
        cat:(x.kind==='income'?inc(x.cat).id:cat(x.cat).id),date:x.d,note:x.note||''}
     :{id:'',mode:'expense',amt:'0',cat:'',date:entryDate(),note:''};
   showNote=!!(x&&x.note);
+  var lst=d.mode==='income'?INCS:visibleCats(), ok=false;
+  for(var j=0;j<lst.length;j++) if(lst[j].id===d.cat) ok=true;
+  if(!ok) d.cat='';
   drawSheet();
 }
 function openAddCat(cid){
@@ -758,7 +802,7 @@ function commit(){
 
 /* ---------- settings ---------- */
 function openSettings(){
-  var cats=CATS.map(function(c){
+  var cats=allCats().map(function(c){
     var on=state.hiddenCats.indexOf(c.id)<0;
     return '<button class="'+(on?'on':'')+'" data-act="togglecat" data-id="'+c.id+'">'+
       '<span class="e">'+ic(c.ic)+'</span>'+esc(cname(c))+'</button>';
@@ -774,6 +818,13 @@ function openSettings(){
       '<button class="'+(L==='ar'?'on':'')+'" data-act="lang" data-l="ar">العربية</button>'+
       '<button class="'+(L==='en'?'on':'')+'" data-act="lang" data-l="en">English</button></div></div>'+
     '<div class="fld"><label>'+(L==='ar'?'الفئات الظاهرة':'Categories')+'</label><div class="catpick">'+cats+'</div></div>'+
+    ((state.customCats&&state.customCats.length)?'<div class="fld"><label>'+esc(t('yourCats'))+'</label>'+
+      state.customCats.map(function(c){
+        return '<button class="mrow" data-act="editcat" data-id="'+c.id+'">'+
+          '<span style="width:30px;height:30px;border-radius:10px;display:grid;place-items:center;flex:0 0 auto;background:'+c.c+'14;color:'+c.c+'">'+ic(c.ic)+'</span>'+
+          '<span style="flex:1;text-align:start">'+esc(cname(c))+'</span>'+ic('chev')+'</button>';
+      }).join('')+'</div>':'')+
+    '<button class="mrow" data-act="newcat">'+ic('plus')+'<span style="flex:1;text-align:start">'+esc(t('newCat'))+'</span></button>'+
     '<button class="mrow" data-act="backup">'+ic('down')+'<span style="flex:1;text-align:start">'+esc(t('backupNow'))+'</span></button>'+
     '<button class="mrow" data-act="restore">'+ic('up')+'<span style="flex:1;text-align:start">'+esc(t('restoreNow'))+'</span></button>'+
     '<button class="mrow" data-act="install">'+ic('down')+'<span style="flex:1;text-align:start">'+esc(t('installNow'))+'</span></button>'+
@@ -790,6 +841,67 @@ function openSettings(){
       save();
     });
   });
+}
+
+/* ---------- category editor ---------- */
+var dc=null;
+var CAT_ICONS=['basket','food','car','home','bolt','wifi','wallet','bank','income','user','users','smile','health','book','bag','gift','building','repeat','receipt','target','chart','play','dots'];
+var CAT_COLORS=['#6366f1','#8b5cf6','#a855f7','#ec4899','#f43f5e','#ef4444','#f97316','#f59e0b','#84cc16','#10b981','#0d9488','#0ea5e9','#3b82f6','#64748b','#334155','#101828'];
+function openCatSheet(id){
+  var c=null, list=state.customCats||[];
+  for(var i=0;i<list.length;i++) if(list[i].id===id) c=list[i];
+  dc=c?{id:c.id,ar:c.ar,en:c.en||'',ic:c.ic||'basket',c:c.c||'#6366f1',edit:true}
+      :{id:'',ar:'',en:'',ic:'basket',c:'#6366f1',edit:false};
+  drawCatSheet();
+}
+function drawCatSheet(){
+  var icons=CAT_ICONS.map(function(n){
+    return '<button class="icobtn'+(dc.ic===n?' on':'')+'" data-act="caticon" data-id="'+n+'">'+ic(n)+'</button>';
+  }).join('');
+  var cols=CAT_COLORS.map(function(cl){
+    return '<button class="sw'+(dc.c===cl?' on':'')+'" data-act="catcolor" data-id="'+cl+'" style="background:'+cl+'" aria-label="'+cl+'"></button>';
+  }).join('');
+  var h='<div class="sh-head"><div class="ttl"><button class="xbtn" data-act="close" aria-label="close">'+ic('x')+'</button>'+
+      '<h2>'+esc(dc.edit?t('editCat'):t('newCat'))+'</h2></div></div>'+
+    '<div class="catbox">'+
+      '<div class="catprev"><span class="e" id="catPrevE" style="background:'+dc.c+'14;color:'+dc.c+'">'+ic(dc.ic)+'</span>'+
+        '<span class="n" id="catPrevN">'+esc(dc.ar||t('newCat'))+'</span></div>'+
+      '<div class="fld"><label>'+esc(t('catNm'))+'</label>'+
+        '<input id="catName" type="text" maxlength="24" value="'+esc(dc.ar)+'" placeholder="'+esc(t('catPh'))+'"></div>'+
+      '<div class="fld"><label>'+esc(t('catNmEn'))+'</label>'+
+        '<input id="catNameEn" type="text" maxlength="24" value="'+esc(dc.en)+'" placeholder="Internet"></div>'+
+      '<div class="lbl">'+esc(t('iconL'))+'</div><div class="icogrid">'+icons+'</div>'+
+      '<div class="lbl">'+esc(t('colorL'))+'</div><div class="swatches">'+cols+'</div>'+
+    '</div>'+
+    '<button class="cta" data-act="savecat">'+esc(t('save'))+'</button>'+
+    (dc.edit?'<button class="cta ghost" style="height:46px;margin-top:8px" data-act="delcat">'+esc(t('delCat'))+'</button>':'');
+  openSheet(h);
+  var nm=document.getElementById('catName');
+  if(nm) nm.addEventListener('input',function(){ var q=document.getElementById('catPrevN'); if(q) q.textContent=nm.value||t('newCat'); });
+}
+function readCatInputs(){
+  var a=document.getElementById('catName'), b=document.getElementById('catNameEn');
+  if(a) dc.ar=a.value; if(b) dc.en=b.value;
+}
+function saveCat(){
+  var ar=(dc.ar||'').trim(), en=(dc.en||'').trim()||ar;
+  if(!ar){ toast(t('needCatNm')); return; }
+  state.customCats=state.customCats||[];
+  if(dc.edit){
+    state.customCats=state.customCats.map(function(c){ return c.id===dc.id?{id:c.id,ar:ar,en:en,ic:dc.ic,c:dc.c}:c; });
+  } else {
+    state.customCats=state.customCats.concat([{id:'c'+uid(),ar:ar,en:en,ic:dc.ic,c:dc.c}]);
+  }
+  save(); closeSheet(); render(); toast(t('catAdded'));
+}
+function delCat(){
+  if(!confirm(t('delCatQ'))) return;
+  state.customCats=state.customCats||[]; state.retiredCats=state.retiredCats||[];
+  var rm=state.customCats.filter(function(c){ return c.id===dc.id; })[0];
+  state.customCats=state.customCats.filter(function(c){ return c.id!==dc.id; });
+  if(rm) state.retiredCats=state.retiredCats.concat([rm]);
+  state.hiddenCats=state.hiddenCats.filter(function(x){ return x!==dc.id; });
+  save(); closeSheet(); render(); toast(t('catDel'));
 }
 
 /* ---------- onboarding ---------- */
@@ -879,6 +991,12 @@ document.addEventListener('click',function(ev){
   var a=el.getAttribute('data-act');
   if(a==='tab'){ state.tab=el.getAttribute('data-tab'); save(); render(); window.scrollTo(0,0); return; }
   if(a==='addcat'){ openAddCat(el.getAttribute('data-id')); return; }
+  if(a==='newcat'){ openCatSheet(''); return; }
+  if(a==='editcat'){ openCatSheet(el.getAttribute('data-id')); return; }
+  if(a==='caticon'){ readCatInputs(); dc.ic=el.getAttribute('data-id'); drawCatSheet(); return; }
+  if(a==='catcolor'){ readCatInputs(); dc.c=el.getAttribute('data-id'); drawCatSheet(); return; }
+  if(a==='savecat'){ readCatInputs(); saveCat(); return; }
+  if(a==='delcat'){ readCatInputs(); delCat(); return; }
   if(a==='addinc'){ openAddInc(el.getAttribute('data-id')); return; }
   if(a==='edit'){ openAdd(el.getAttribute('data-id')); return; }
   if(a==='close'){ closeSheet(); return; }
@@ -934,7 +1052,7 @@ document.addEventListener('click',function(ev){
     var cid=el.getAttribute('data-id');
     var i2=state.hiddenCats.indexOf(cid);
     if(i2>=0){ state.hiddenCats.splice(i2,1); }
-    else{ if(CATS.length-state.hiddenCats.length<=1) return; state.hiddenCats.push(cid); }
+    else{ if(allCats().length-state.hiddenCats.length<=1) return; state.hiddenCats.push(cid); }
     save(); openSettings(); return;
   }
   if(a==='lang'){ state.lang=el.getAttribute('data-l'); save(); render(); openSettings(); return; }
@@ -984,3 +1102,4 @@ if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
 </script>
 </body>
 </html>
+
