@@ -340,7 +340,8 @@ var T2={ar:{addInc:'ضيف دخل',whereGo:'بتصرف فين؟',tabRep:'الت�
   activity:'الحركات',delTx:'حذف الحركة',delTxQ:'هتتشال من السجل نهائيًا. تقدر ترجّعها بـ«تراجع» بعد الحذف.',
   catTx:'حركات الفئة',catTxTot:'إجمالي الفئة',catTxEmpty:'مفيش حركات على الفئة دي',
   longPressHint:'اضغط مطولًا على أي فئة لتعديلها أو حذفها',restoreCats:'استرجاع الفئات المحذوفة',
-  restored:'الفئات رجعت',catEdited:'الفئة اتعدلت'},
+  restored:'الفئات رجعت',catEdited:'الفئة اتعدلت',
+  delCatN:'حركاتها القديمة ({n}) هتفضل في التقارير بإجماليها.'},
  en:{addInc:'Add income',whereGo:'Where does it go?',tabRep:'Reports',tabTx:'Activity',tabHome:'Home',
   monthIncome:'Income this month',breakdown:'Where your money went',newExp:'New expense',newInc:'New income',
   changeCat:'Category',noCat:'Pick a category',leftToday:'{x} a day left',leftDays2:'{n} days left',
@@ -355,7 +356,8 @@ var T2={ar:{addInc:'ضيف دخل',whereGo:'بتصرف فين؟',tabRep:'الت�
   activity:'Activity',delTx:'Delete entry',delTxQ:'This removes it from the log. You can tap Undo right after.',
   catTx:'Category entries',catTxTot:'Category total',catTxEmpty:'No entries for this category',
   longPressHint:'Press and hold a category to edit or delete it',restoreCats:'Restore deleted categories',
-  restored:'Categories restored',catEdited:'Category updated'}};
+  restored:'Categories restored',catEdited:'Category updated',
+  delCatN:'Its {n} old entries stay in reports with their totals.'}};
 for(var _l in T2){ if(!T[_l]) T[_l]={}; for(var _k in T2[_l]) T[_l][_k]=T2[_l][_k]; }
 
 function t(k){ var d=T[L]||T.ar; return d[k]||T.ar[k]||k; }
@@ -979,8 +981,24 @@ function saveCat(){
   }
   save(); closeSheet(); render(); toast(t('catAdded'));
 }
+function openDelCat(){
+  if(!dc||!dc.edit) return;
+  var c={id:dc.id,ar:dc.ar,en:dc.en,ic:dc.ic,c:dc.c};
+  var n=state.tx.filter(function(x){ return x.cat===dc.id; }).length;
+  var h='<div class="sh-head"><div class="ttl"><button class="xbtn" data-act="close" aria-label="close">'+ic('x')+'</button>'+
+      '<h2>'+esc(t('delCat'))+'</h2></div></div>'+
+    '<div class="delwrap">'+
+      '<div class="delic">'+ic('trash')+'</div>'+
+      '<div class="catprev"><span class="e" style="background:'+c.c+'14;color:'+c.c+'">'+ic(c.ic)+'</span>'+
+        '<span class="n">'+esc(cname(c))+'</span></div>'+
+      '<div class="delhint">'+esc(t('delCatQ'))+'</div>'+
+      (n?'<div class="delhint" style="margin-top:8px;opacity:.85">'+esc(tf('delCatN',{n:n}))+'</div>':'')+
+    '</div>'+
+    '<button class="cta danger" data-act="delcatyes">'+esc(t('del'))+'</button>'+
+    '<button class="cta ghost" style="height:46px;margin-top:8px" data-act="close">'+esc(t('cancel'))+'</button>';
+  openSheet(h);
+}
 function delCat(){
-  if(!confirm(t('delCatQ'))) return;
   if(dc.base){
     state.hiddenCats=state.hiddenCats||[];
     if(state.hiddenCats.indexOf(dc.id)<0) state.hiddenCats.push(dc.id);
@@ -1111,7 +1129,8 @@ document.addEventListener('click',function(ev){
   if(a==='caticon'){ readCatInputs(); dc.ic=el.getAttribute('data-id'); drawCatSheet(); return; }
   if(a==='catcolor'){ readCatInputs(); dc.c=el.getAttribute('data-id'); drawCatSheet(); return; }
   if(a==='savecat'){ readCatInputs(); saveCat(); return; }
-  if(a==='delcat'){ readCatInputs(); delCat(); return; }
+  if(a==='delcat'){ readCatInputs(); openDelCat(); return; }
+  if(a==='delcatyes'){ delCat(); return; }
   if(a==='addinc'){ openAddInc(el.getAttribute('data-id')); return; }
   if(a==='edit'){ openAdd(el.getAttribute('data-id')); return; }
   if(a==='delrow'){ openDelTx(el.getAttribute('data-id')); return; }
